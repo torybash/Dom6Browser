@@ -746,6 +746,16 @@ button {
   @apply text-right tabular-nums;
 }
 
+.legacy table.pt-garrison-table th.pt-group {
+  @apply pt-1.5 text-left text-[11px] font-medium text-muted;
+}
+.legacy .pt-rare {
+  @apply mt-1 text-[12px] text-muted;
+}
+.legacy .pt-rare summary {
+  @apply cursor-pointer;
+}
+
 /* compare view: highlight differing values */
 .legacy .cmp-diff td,
 .legacy [data-key].cmp-diff {

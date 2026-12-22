@@ -175,7 +175,7 @@ describe('DMI.Independents (vanilla)', () => {
     expect(I.byUnit(240).commander.length).toBeGreaterThan(10);
     expect(ids(I.byUnit(1609).pdCommander)).toContain(88);
     expect(ids(I.byUnit(1609).commander)).toContain(88);
-    expect(I.byUnit(999999)).toEqual({ recruit: [], commander: [], pdUnit: [], pdCommander: [] });
+    expect(I.byUnit(999999)).toEqual({ recruit: [], commander: [], pdUnit: [], pdCommander: [], garrison: [] });
   });
 });
 

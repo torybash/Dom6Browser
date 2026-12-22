@@ -18,7 +18,8 @@ const pane = (DMI: any, ref: string) => {
   return `<h2>${p.head.title}</h2><p>${p.head.sub}</p>` + p.html;
 };
 const text = (html: string) => html.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&ndash;|–/g, '-').replace(/&minus;|−/g, '-').replace(/\s+/g, ' ');
-const pdRows = (html: string) => [...html.matchAll(/<tr><td>([\s\S]*?)<\/tr>/g)].map((m) => text(m[1]).trim());
+const garrisonTable = /<table[^>]*pt-garrison-table[\s\S]*?<\/table>/;
+const pdRows = (html: string) => [...html.replace(garrisonTable, '').matchAll(/<tr><td>([\s\S]*?)<\/tr>/g)].map((m) => text(m[1]).trim());
 
 describe('Independents page', () => {
   it('is registered right after Sites with the poptype ref kind', () => {
@@ -103,11 +104,38 @@ describe('Independents page', () => {
     const t = text(html);
     expect(t).toContain('PD commander (from PD 20):');
     expect(t).toContain('Your nation also adds its own PD commander, and from PD 20 (PD-19) of each of its own PD units.');
-    expect(t).toContain('The independent garrison you fight before conquest is generated separately and is not shown yet.');
     expect(html).toContain('href="#/merc"');
     expect(t).toContain('PD checked in game');
     expect(t).toContain('forest');
     expect(t).not.toMatch(/%/); // lists only, no probabilities
+  });
+
+  it('shows the garrison, most common units first, with the usual numbers', async () => {
+    const DMI = await vanilla();
+    const html = pane(DMI, 'poptype 25');
+    const table = html.match(garrisonTable)![0];
+    const t = text(table);
+    expect(t).toMatch(/In most provinces #1(39|40) Barbarian \d+-\d+ #1(39|40) Barbarian \d+-\d+ #141 Barbarian Chief \(commander\) \d+/);
+    expect(t).toMatch(/In some provinces .*#147 Barbarian Lord \(commander\) 1/);
+    expect(text(html)).toMatch(/Seen in \d+ provinces of generated games \(6\.40\)\./);
+    // before the province defence, which only counts once the province is yours
+    expect(html.indexOf('Garrison (')).toBeLessThan(html.indexOf('Province defence ('));
+  });
+
+  it('finds a type by a unit only its garrison has, and links back from that unit', async () => {
+    const DMI = await vanilla();
+    // Lizards: the Lizard Shaman leads the garrison but cannot be recruited there
+    expect(DMI.Independents.get(36).commanders.map((u: any) => u.id)).not.toContain(170);
+    expect(run(DMI, { str: 'lizard shaman' })).toContain(36);
+    const t = text(pane(DMI, 'unit 170'));
+    expect(t).toMatch(/Garrison in: #36 Lizards/);
+  });
+
+  it('says why a garrison is not known', async () => {
+    const DMI = await withMods([{ name: 'g.dm', text: '#selectpoptype 150\n#addrecunit 89\n#end\n#selectpoptype 25\n#addrecunit 30\n#end\n' }]);
+    expect(text(pane(DMI, 'poptype 150'))).toContain('Not known for a type that a mod adds.');
+    expect(text(pane(DMI, 'poptype 106'))).toContain('Not known: the random map generator never places this type.');
+    expect(text(pane(DMI, 'poptype 25'))).toContain('From the base game, without the mod.');
   });
 
   it('27: the mult-5 unit is absent at PD 1 and half at PD 10', async () => {

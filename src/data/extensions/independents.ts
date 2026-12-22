@@ -6,6 +6,7 @@
 import type { DMI } from '../load';
 import vanillaDm from '../poptypes/vanilla.dm?raw';
 import metaJson from '../poptypes/poptypes.meta.json';
+import seenJson from '../garrisons/seen.json';
 
 export type Era = 'EA' | 'MA' | 'LA';
 export type Terrain = 'deepsea' | 'sea' | 'cave' | 'farm' | 'forest' | 'mountain' | 'swamp' | 'waste' | 'plains';
@@ -85,6 +86,30 @@ export interface Verification {
   altPdCommander?: string;
 }
 
+/** in at least half of the provinces, in fewer, or in under one in twenty */
+export type GarrisonShare = 'most' | 'some' | 'rare';
+
+export interface GarrisonUnit {
+  /** null when the game's log gives only a name that several units have */
+  unit: UnitRef | null;
+  name: string;
+  role: 'troop' | 'commander';
+  share: GarrisonShare;
+  /** how many a province that has it usually has: the range without the lowest and highest tenth */
+  count: [number, number];
+}
+
+/** The armies that held provinces of this type in generated games. Throne guardians are not included. */
+export interface PoptypeGarrison {
+  gameVersion: string;
+  /** the independents strength setting of those games; a higher one gives more troops */
+  strength: number;
+  /** provinces looked at */
+  provinces: number;
+  /** the most common first */
+  units: GarrisonUnit[];
+}
+
 export interface PoptypeInfo {
   id: number;
   /** official name (modding manual v6.36) for vanilla ids, "Poptype <id>" for ids a mod adds */
@@ -111,6 +136,8 @@ export interface PoptypeInfo {
     /** engine key 230: data the game never reads, kept for completeness */
     unusedData: UnitRef | null;
   };
+  /** null when no generated game had a province of this type, and for types a mod adds. Mods do not change it. */
+  garrison: PoptypeGarrison | null;
   availability: {
     /** terrains where the map generator can give this poptype, per era (lists only, no probabilities) */
     byEra: Record<Era, Terrain[]>;
@@ -142,6 +169,8 @@ export interface UnitPoptypes {
   pdUnit: PoptypeInfo[];
   /** poptypes whose effective PD commander is the unit */
   pdCommander: PoptypeInfo[];
+  /** poptypes whose garrison has the unit, rare finds not counted */
+  garrison: PoptypeInfo[];
 }
 
 export interface IndependentsApi {
@@ -171,6 +200,12 @@ interface PoptypeMeta {
 }
 
 const META = metaJson as unknown as { provenance: any; eras: Era[]; terrains: Terrain[]; poptypes: Record<string, PoptypeMeta> };
+
+interface SeenGarrison {
+  rolls: Record<Era, number>;
+  units: { id?: number; name?: string; role: string; provinces: number; count: number[] }[];
+}
+const SEEN = seenJson as unknown as { gameVersion: string; independentStrength: number; byType: Record<string, SeenGarrison> };
 
 const ERAS: Era[] = META.eras;
 const PATH_ORDER: PathLetter[] = ['F', 'A', 'W', 'E', 'S', 'D', 'N', 'G', 'B', 'H'];
@@ -240,6 +275,28 @@ export function installIndependents(DMI: DMI): void {
     return { fixed, random, letters: PATH_ORDER.filter((p) => letters.has(p)) };
   };
 
+  const garrisonOf = (id: number): PoptypeGarrison | null => {
+    const seen = SEEN.byType[String(id)];
+    if (!seen) return null;
+    const provinces = ERAS.reduce((n, e) => n + seen.rolls[e], 0);
+    return {
+      gameVersion: SEEN.gameVersion,
+      strength: SEEN.independentStrength,
+      provinces,
+      units: seen.units.map((u) => {
+        const unit = u.id != null ? ref(u.id) : null;
+        const part = u.provinces / provinces;
+        return {
+          unit,
+          name: unit?.name ?? u.name!,
+          role: u.role as GarrisonUnit['role'],
+          share: part >= 0.5 ? 'most' : part >= 0.05 ? 'some' : 'rare',
+          count: u.count as [number, number],
+        };
+      }),
+    };
+  };
+
   const build = (o: any): PoptypeInfo => {
     const meta: PoptypeMeta | undefined = META.poptypes[String(o.id)];
     const recruits = (o.recunits as number[]).map(ref);
@@ -303,6 +360,7 @@ export function installIndependents(DMI: DMI): void {
         })),
         unusedData: meta?.unusedPdData != null ? ref(meta.unusedPdData) : null,
       },
+      garrison: meta ? garrisonOf(o.id) : null,
       availability: {
         byEra,
         terrains,
@@ -327,7 +385,7 @@ export function installIndependents(DMI: DMI): void {
   const index = new Map<number, UnitPoptypes>();
   const slot = (id: number): UnitPoptypes => {
     let s = index.get(id);
-    if (!s) index.set(id, (s = { recruit: [], commander: [], pdUnit: [], pdCommander: [] }));
+    if (!s) index.set(id, (s = { recruit: [], commander: [], pdUnit: [], pdCommander: [], garrison: [] }));
     return s;
   };
   const push = (list: PoptypeInfo[], p: PoptypeInfo) => {
@@ -338,8 +396,9 @@ export function installIndependents(DMI: DMI): void {
     for (const c of p.commanders) push(slot(c.id).commander, p);
     for (const u of p.pd.units) push(slot(u.unit.id).pdUnit, p);
     if (p.pd.commander) push(slot(p.pd.commander.unit.id).pdCommander, p);
+    for (const u of p.garrison?.units ?? []) if (u.unit && u.share !== 'rare') push(slot(u.unit.id).garrison, p);
   }
-  const none: UnitPoptypes = { recruit: [], commander: [], pdUnit: [], pdCommander: [] };
+  const none: UnitPoptypes = { recruit: [], commander: [], pdUnit: [], pdCommander: [], garrison: [] };
 
   const api: IndependentsApi = {
     eras: ERAS,

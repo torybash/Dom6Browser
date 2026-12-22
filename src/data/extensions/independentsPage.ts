@@ -1,8 +1,8 @@
 // New in this app: the Independents page. The grid (one row per population type), its filters and the detail
 // pane are defined here, on top of the DMI.Independents read model (./independents). Only lists are shown:
-// no probabilities anywhere.
+// no probabilities anywhere. Garrisons are grouped by how common a unit is, in words.
 import type { DMI } from '../load';
-import type { Era, PathLetter, PoptypeInfo, Terrain, UnitRef } from './independents';
+import type { Era, GarrisonShare, GarrisonUnit, PathLetter, PoptypeInfo, Terrain, UnitRef } from './independents';
 
 const TERRAIN_NAMES: Record<Terrain, string> = {
   deepsea: 'deep sea',
@@ -20,7 +20,10 @@ const PD_LEVELS = [1, 5, 10, 20];
 /** The poptype's own PD commander only joins the defenders from this province defence level (measured in game). */
 export const PD_COMMANDER_FROM = 20;
 
-export const NOT_SHOWN_NOTE = 'The independent garrison you fight before conquest is generated separately and is not shown yet.';
+const GARRISON_GROUPS: [GarrisonShare, string][] = [
+  ['most', 'In most provinces'],
+  ['some', 'In some provinces'],
+];
 
 export interface PoptypeRow {
   id: number;
@@ -95,6 +98,41 @@ export function installIndependentsPage(DMI: DMI): void {
 
   const section = (title: string, body: string, cls = '') =>
     body ? `<div class="nation-section poptype-section ${cls}"><h4>${title}</h4>${body}</div>` : '';
+
+  function garrisonSection(p: PoptypeInfo): string {
+    const title = 'Garrison (the army you fight to take it)';
+    const g = p.garrison;
+    if (!g) {
+      const why = !p.vanilla
+        ? 'Not known for a type that a mod adds.'
+        : p.availability.never
+          ? 'Not known: the random map generator never places this type.'
+          : 'Not known: no generated game had a province of this type.';
+      return section(title, `<p class="text-muted">${why}</p>`);
+    }
+    const link = (u: GarrisonUnit) => (u.unit ? unitLink(u.unit) : esc(u.name));
+    const range = ([low, high]: [number, number]) => (low === high ? String(low) : `${low}&ndash;${high}`);
+    let body = '';
+    if (p.modded) body += `<p class="text-muted">From the base game, without the mod.</p>`;
+    body += '<table class="overlay-table pt-pd-table pt-garrison-table"><tr><th>Units</th><th class="num">Usual number</th></tr>';
+    for (const [share, label] of GARRISON_GROUPS) {
+      const units = g.units.filter((u) => u.share === share);
+      if (!units.length) continue;
+      body += `<tr><th colspan="2" class="pt-group">${label}</th></tr>`;
+      for (const u of units) {
+        const lead = u.role === 'commander' ? ' <span class="text-muted">(commander)</span>' : '';
+        body += `<tr><td>${link(u)}${lead}</td><td class="num">${range(u.count)}</td></tr>`;
+      }
+    }
+    body += '</table>';
+    const rare = g.units.filter((u) => u.share === 'rare');
+    if (rare.length) {
+      body += `<details class="pt-rare"><summary>Rare finds (${rare.length})</summary><p>${rare.map(link).join(', ')}</p></details>`;
+    }
+    const few = g.provinces < 20 ? ' That is few, so the list may be incomplete.' : '';
+    body += `<p class="pt-note">Seen in ${g.provinces} ${g.provinces === 1 ? 'province' : 'provinces'} of generated games (${esc(g.gameVersion)}).${few} Numbers are for the default independents strength, ${g.strength}. A throne adds its own guardians.</p>`;
+    return section(title, body);
+  }
 
   function pdSection(p: PoptypeInfo): string {
     const { units, commander, shadowed, unusedData } = p.pd;
@@ -206,10 +244,10 @@ export function installIndependentsPage(DMI: DMI): void {
         ? p.commanders.map((u) => `<div class="pt-commander">${unitLink(u)} ${commanderPaths(u)}</div>`).join('')
         : '<p class="text-muted">none</p>',
     );
+    h += garrisonSection(p);
     h += pdSection(p);
     h += section('Where it appears', availabilityHtml(p));
 
-    h += `<p class="pt-note pt-garrison">${NOT_SHOWN_NOTE}</p>`;
     h += '<p class="pt-note">See also: <a href="#/merc">Mercenaries</a></p>';
     h += '</div></div>';
     return h;
@@ -248,6 +286,7 @@ export function installIndependentsPage(DMI: DMI): void {
         ...p.commanders.map((u) => u.name),
         ...p.pd.units.map((u) => u.unit.name),
         pdcom,
+        ...(p.garrison?.units ?? []).filter((u) => u.share !== 'rare').map((u) => u.name),
       ]
         .join('\n')
         .toLowerCase(),
@@ -372,7 +411,10 @@ export function renderUnitIndependents(DMI: DMI, o: any): string {
   const line = (label: string, list: PoptypeInfo[]) =>
     list.length ? `<p><span class="text-muted">${label}</span> ${list.map((p) => `<span class="pt-ref">${page.poptypeRef(p)}</span>`).join(', ')}</p>` : '';
   const body =
-    line('Recruitable in:', u.recruit) + line('Commander in:', u.commander) + line('Province defence in:', [...u.pdUnit, ...u.pdCommander.filter((p: PoptypeInfo) => !u.pdUnit.includes(p))]);
+    line('Recruitable in:', u.recruit) +
+    line('Commander in:', u.commander) +
+    line('Garrison in:', u.garrison) +
+    line('Province defence in:', [...u.pdUnit, ...u.pdCommander.filter((p: PoptypeInfo) => !u.pdUnit.includes(p))]);
   return body ? `<div class="independents-section nation-section"><h4>Independents</h4>${body}</div>` : '';
 }
 

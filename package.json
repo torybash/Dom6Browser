@@ -7,7 +7,8 @@
   "scripts": {
     "sync": "node scripts/sync-upstream.mjs",
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "data": "node scripts/build-data.mjs",
+    "build": "tsc -b && npm run data && vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "golden": "node tests/golden/dump-upstream.mjs && node tests/golden/dump-upstream.mjs tests/golden/mods/golden-test.dm",

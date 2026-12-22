@@ -1,5 +1,5 @@
 // Nation flags, composed from flag.trs parts and the nation colors in Dominions6.exe
-// (scripts/extract-trs.py --nation-flags -> public/gameicons/flags/<id>.png).
+// (public/gameicons/flags/<id>.png, made by a script that is not in this repo).
 
 // vanilla nation ids with a flag (unused slots have no emblem)
 const IDS = new Set([

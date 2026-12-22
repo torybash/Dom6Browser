@@ -1,5 +1,5 @@
 // New in this app: independents (province population types, "poptypes"). Vanilla poptypes are not in the
-// game's data files; they are compiled into Dominions6.exe and extracted by scripts/extract-poptypes.py into
+// game's data files; they are compiled into Dominions6.exe and extracted by a script that is not in this repo into
 // a generated mod-syntax file (src/data/poptypes/vanilla.dm) plus a sidecar (poptypes.meta.json). The .dm is
 // loaded through the real mod parser before user mods, so mods edit and add poptypes the way the game does.
 // This module loads it and builds DMI.Independents, the read model of the Independents page.

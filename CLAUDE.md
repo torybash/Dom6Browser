@@ -20,5 +20,9 @@ screenshots from Dom6Knowledge into it. Only data meant to be published belongs 
 - `src/data/legacy/` is a near-mechanical port of dom6inspector. Keep its behaviour the same: the
   golden suite compares it with the original. New behaviour goes in `src/data/extensions/`.
 - `src/data/` must not import from `src/ui/` or `src/state/`, so it keeps running outside the browser.
+- `src/data/poptypes/`, `src/data/garrisons/` and `tests/fixtures/ingame-values.json` are copies. Change them in
+  Dom6Knowledge and publish from there, never here.
+- Dominions Battle Helper downloads `data/independents.json` from the live site. Raise its `format` when a change
+  would break a reader.
 - Before finishing, run what the deploy runs: `npm run lint`, `npm run lint:legacy`, `npm test`,
   `npm run build`.

@@ -3,6 +3,7 @@ dist/
 vendor/
 public/gamedata/
 public/images/
+public/data/
 tests/golden/fixtures/
 *.log
 .DS_Store

@@ -130,7 +130,7 @@ export function ModsDialog() {
                         {msgs.length > 0 && (
                           <details className="border-t border-line px-3 py-1.5 text-xs">
                             <summary className="cursor-pointer select-none text-muted">Show parser messages</summary>
-                            <ul className="mt-1 max-h-48 space-y-1 overflow-y-auto font-mono text-[11px]">
+                            <ul className="mt-1 max-h-48 space-y-1 overflow-y-auto font-mono text-xs">
                               {msgs.slice(0, 500).map((x, j) => (
                                 <li key={j} className={x.level === 'error' ? 'text-bad' : 'text-accent'}>
                                   <span className="text-muted">line {x.line}:</span> {x.msg}

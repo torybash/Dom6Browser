@@ -41,7 +41,7 @@ npm run dev       # http://localhost:5173
   formula and source in a tooltip, and values not yet confirmed against the game are marked with ≈.
 - **Mods are stored in IndexedDB.** You can reorder, enable or disable them, and parser errors and
   warnings are listed with line numbers.
-- Light and dark themes, adjustable text size, and a mobile layout with bottom tabs and filter sheets.
+- A parchment theme that suits the game's own art, and a mobile layout with bottom tabs and filter sheets.
 - **Advanced options** in the settings menu: ids, mod commands, more info, database keys, property
   filters (`!`, `=~`, `==`, `>=`, `<=`) and an optional custom JS filter.
 

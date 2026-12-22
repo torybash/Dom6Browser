@@ -7,7 +7,7 @@ import { useView } from './view';
 
 /** geometry key of the loose (unpinned) card */
 export const LOOSE = '~loose';
-export const CARD_W = 400;
+export const CARD_W = 440;
 export const CARD_MIN_W = 300;
 export const CARD_MAX_W = 800;
 /** height assumed for a card that has not been measured yet */

@@ -38,14 +38,14 @@ export const ABILITY_ICONS: Record<string, ChipIcon> = {
   coldres: 'game',
   shockres: 'game',
   poisonres: 'game',
-  acidres: [Droplets, '#a9d343'],
+  acidres: [Droplets, '#65821e'],
   diseaseres: 'game',
   darkvision: 'game',
   stealthy: 'game',
   supplybonus: 'game',
   fear: 'game',
   awe: 'game',
-  animalawe: [Sun, '#c9e08a'],
+  animalawe: [Sun, '#688122'],
   berserk: 'game',
   regeneration: 'game',
   heat: 'game',
@@ -64,26 +64,26 @@ export const ABILITY_ICONS: Record<string, ChipIcon> = {
   standard: 'game',
   magicpower: 'game',
   firepower: 'game',
-  coldpower: [Snowflake, '#82d4f2'],
-  stormpower: [CloudLightning, '#f2d443'],
+  coldpower: [Snowflake, '#1882a9'],
+  stormpower: [CloudLightning, '#8d7814'],
   darkpower: 'game',
   chaospower: 'game',
-  waterbreathing: [Waves, '#4f97df'],
-  autohealer: [HeartPulse, '#66c486'],
-  autodishealer: [Bug, '#66c486'],
+  waterbreathing: [Waves, '#267bd0'],
+  autohealer: [HeartPulse, '#348650'],
+  autodishealer: [Bug, '#348650'],
   ambidextrous: 'game',
-  heretic: [BookOpen, '#c96565'],
+  heretic: [BookOpen, '#c45656'],
   douse: 'game',
   voidsanity: 'game',
   taskmaster: 'game',
-  beastmaster: [Bird, '#c5b08a'],
+  beastmaster: [Bird, '#8e7546'],
   bodyguard: 'game',
   formationfighter: 'game',
-  skirmisher: [Wind, '#c7d6e0'],
+  skirmisher: [Wind, '#537c97'],
   seduce: 'game',
-  patience: [Hourglass, '#ddd5c7'],
+  patience: [Hourglass, '#8a7654'],
   blind: 'game',
-  eyes: [Eye, '#ddd5c7'],
+  eyes: [Eye, '#8a7654'],
 };
 
 /** Abilities with a crossed-out in-game icon for negative values ("Susceptible to Fire"), public/gameicons/neg-<key>.png. */
@@ -92,7 +92,7 @@ const NEGATIVE_ICON = new Set(['fireres', 'coldres', 'shockres', 'poisonres', 'a
 /** Boolean flags shown as icons (label in the tooltip). */
 export const FLAG_ICONS: Record<string, ChipIcon> = {
   holy: 'game',
-  female: [Venus, '#e88fb8'],
+  female: [Venus, '#d73a82'],
   neednoteat: 'game',
   forestsurvival: 'game',
   spiritsight: 'game',
@@ -101,7 +101,7 @@ export const FLAG_ICONS: Record<string, ChipIcon> = {
   aquatic: 'game',
   swimming: 'game',
   flying: 'game',
-  float: [Feather, '#b3d4f2'],
+  float: [Feather, '#237bcb'],
   mountainsurvival: 'game',
   wastesurvival: 'game',
   swampsurvival: 'game',
@@ -110,28 +110,28 @@ export const FLAG_ICONS: Record<string, ChipIcon> = {
   undead: 'game',
   demon: 'game',
   inanimate: 'game',
-  stonebeing: [Mountain, '#8a8f99'],
+  stonebeing: [Mountain, '#727883'],
   animal: 'game',
   mind: 'game',
   coldblood: 'game',
   ethereal: 'game',
-  spiritform: [Ghost, '#9aa8d6'],
+  spiritform: [Ghost, '#6076be'],
   pierceres: 'game',
-  bluntres: [Hammer, '#cfd4db'],
+  bluntres: [Hammer, '#6a798d'],
   slashres: 'game',
   heal: 'game',
   noheal: 'game',
   trample: 'game',
   stormimmune: 'game',
-  immobile: [Anchor, '#a5aeb9'],
+  immobile: [Anchor, '#6c7a8b'],
   truesight: 'game',
-  immortal: [InfinityIcon, '#f2d483'],
+  immortal: [InfinityIcon, '#947215'],
   glamour: 'game',
-  illusion: [Drama, '#c79ae0'],
+  illusion: [Drama, '#a258cc'],
   spy: 'game',
   unseen: 'game',
   assassin: 'game',
-  teleport: [Sparkles, '#82d4f2'],
+  teleport: [Sparkles, '#1882a9'],
   slave: 'game',
   undisciplined: 'game',
 };
@@ -205,7 +205,7 @@ export function enhanceUnitCard(main: HTMLElement) {
     // renderDetailsRows2 puts the [key] span in the next row
     const keySpan = tr.nextElementSibling?.querySelector(':scope > th > .internal-inline');
     row.innerHTML =
-      (GAME_STAT_ICONS.has(key) ? gameIcon('stat-' + key) : icon([key === 'id' ? Hexagon : CircleDot, '#8a8f99'])) +
+      (GAME_STAT_ICONS.has(key) ? gameIcon('stat-' + key) : icon([key === 'id' ? Hexagon : CircleDot, '#727883'])) +
       `<span class="ustat-label">${label}${keySpan ? keySpan.outerHTML : ''}</span>` +
       `<span class="stat-value">${td.innerHTML}</span>`;
     columns[col].appendChild(row);
@@ -229,7 +229,7 @@ export function enhanceUnitCard(main: HTMLElement) {
       for (let i = 0; i < n; i++) {
         // like the in-game window, the second hand slot shows a shield
         const name = slot && (slot[1] === 'hand' && i === 1 ? 'offhand' : slot[1]);
-        bar.appendChild(el('span', 'uslot', name ? gameIcon('slot-' + name) : `<span class="text-[10px]">${word}</span>`)).title = slot ? slot[2] : word;
+        bar.appendChild(el('span', 'uslot', name ? gameIcon('slot-' + name) : `<span class="text-xs">${word}</span>`)).title = slot ? slot[2] : word;
       }
     }
     // the slot list in words is only kept for Compare, which diffs .stat-value texts

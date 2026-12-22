@@ -414,7 +414,7 @@ function ColumnMeasurer({ cols, rows, page, DMI, onMeasured }: { cols: ViewColum
         ))}
       </div>
       {batch.map((o, i) => (
-        <div key={i} className="flex text-[13px]">
+        <div key={i} className="flex text-sm">
           {cols.map((c, j) => (
             <div key={c.id} data-mc={j} className="w-max flex-none">
               <Cell c={c} o={o} index={i} page={page} DMI={DMI} />
@@ -451,7 +451,7 @@ const Row = memo(function Row({ o, index, top, cols, template, selected, nearMis
       aria-rowindex={index + 1}
       aria-selected={selected}
       // striped by data index, not DOM position: virtualized rows come and go as the list scrolls
-      className={'grid-row grid items-center text-[13px]' + (index % 2 ? ' grid-row-alt' : '') + (nearMiss ? ' opacity-50' : '')}
+      className={'grid-row grid items-center text-sm' + (index % 2 ? ' grid-row-alt' : '') + (nearMiss ? ' opacity-50' : '')}
       title={nearMiss}
       style={{ gridTemplateColumns: template, position: 'absolute', top, left: 0, right: 0, height: ROW_H }}
       onClick={onClick}

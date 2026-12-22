@@ -102,7 +102,7 @@ export function ShortcutHelp() {
     ['Cards', [...KEY_ACTIONS.filter((a) => a.cards).map((a): [string, string] => [a.label, a.desc]), ...CARD_ROWS]],
   ];
   return (
-    <div className="px-2 pb-1 text-[11px] text-muted">
+    <div className="px-2 pb-1 text-xs text-muted">
       {groups.map(([title, rows]) => (
         <div key={title} className="mb-1.5 last:mb-0">
           <div className="section-label mb-1">{title}</div>

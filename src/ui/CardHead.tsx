@@ -20,7 +20,7 @@ export function CardHead({ pane, onRef, onHover, children, className }: Props) {
   const thumb = !pane.head.sprites && DMI && page?.thumb ? page.thumb(pane.o, DMI) : undefined;
   return (
     <div className={'chead ' + (className ?? '')}>
-      <div className="chead-pic art-spot">
+      <div className="chead-pic">
         {pane.head.sprites ? (
           <LegacyHtml html={pane.head.sprites} />
         ) : thumb ? (

@@ -371,7 +371,7 @@ const orderPaths = (s: string) => 'FAWESDNGBH'.split('').filter((p) => s.include
 function NumberField({ def, value, onChange }: { def: Extract<FilterDef, { type: 'number' }>; value: string; onChange: (v: string) => void }) {
   return (
     <label className="block" title={def.title}>
-      <span className="mb-0.5 block text-[11px] text-muted">{def.label}</span>
+      <span className="mb-0.5 block text-xs text-muted">{def.label}</span>
       <input className="input px-2 py-1 tabular-nums" inputMode="numeric" value={value} onChange={(e) => onChange(e.target.value.replace(/[^\d-]/g, ''))} onKeyDown={(e) => stepNumeric(e, value, onChange, def.mask)} />
     </label>
   );
@@ -386,7 +386,7 @@ export function Segmented({ value, options, onChange }: { value: string; options
           role="radio"
           aria-checked={value === o.value}
           title={o.title}
-          className={'flex-1 rounded px-2 py-1 text-xs transition-colors ' + (value === o.value ? 'bg-accent text-white shadow-sm dark:text-bg' : 'text-muted hover:text-fg')}
+          className={'flex-1 rounded px-2 py-1 text-xs transition-colors ' + (value === o.value ? 'bg-accent text-white shadow-sm' : 'text-muted hover:text-fg')}
           onClick={() => onChange(o.value)}
         >
           {o.label}

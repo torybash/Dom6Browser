@@ -196,7 +196,7 @@ const FloatingCard = memo(function FloatingCard({ k, g, onRendered }: { k: strin
     <div className="flex shrink-0 items-center gap-0.5 self-start">
       {loose && (
         <>
-          <span className="mr-0.5 rounded bg-accent/10 px-1.5 py-px text-[10px] font-semibold uppercase tracking-wide text-accent">Preview</span>
+          <span className="mr-0.5 rounded bg-accent/10 px-1.5 py-px text-xs font-semibold text-accent">Preview</span>
           <button className={iconBtn} disabled={!canBack} onClick={useView.getState().back} title="Back (Alt+←)" aria-label="Back">
             <ArrowLeft size={14} />
           </button>

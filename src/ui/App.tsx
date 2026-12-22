@@ -70,17 +70,15 @@ function useStoredBool(key: string, initial: boolean) {
   return [v, setV] as const;
 }
 
-/** Applies theme and advanced-visibility classes on <html>. */
+/** Applies the settings that work through classes on <html>. */
 function useRootClasses() {
   const s = useSettings();
-  const systemDark = useMediaQuery('(prefers-color-scheme: dark)');
   useEffect(() => {
     const c = document.documentElement.classList;
-    c.toggle('dark', s.theme === 'dark' || (s.theme === 'system' && systemDark));
     c.toggle('opt-advanced', s.advanced);
     c.toggle('opt-nodescr', s.hideDescriptions);
     c.toggle('opt-nostatlabels', !s.unitStatLabels);
-  }, [s.theme, systemDark, s.advanced, s.hideDescriptions, s.unitStatLabels]);
+  }, [s.advanced, s.hideDescriptions, s.unitStatLabels]);
 }
 
 export function App() {
@@ -280,7 +278,7 @@ function PageNav({ onPick }: { onPick?: () => void }) {
     >
       <p.icon size={16} className={pageId === p.id ? 'text-accent' : ''} />
       <span className="flex-1">{p.label}</span>
-      <span className="text-[11px] tabular-nums text-muted/80">{counts[p.id]?.toLocaleString()}</span>
+      <span className="text-xs tabular-nums text-muted">{counts[p.id]?.toLocaleString()}</span>
       <KeyHint k={pageDigit(p.id) ?? ''} className="w-2 text-right" />
     </button>
   );
@@ -319,7 +317,7 @@ function ResultsPane({ page, onOpenFilters, onActivate }: { page: PageDef; onOpe
             {onOpenFilters && (
               <button className="btn relative py-1" onClick={onOpenFilters}>
                 <SlidersHorizontal size={14} /> Filters
-                {nChips > 0 && <span className="rounded-full bg-accent px-1.5 text-[10px] font-semibold text-white dark:text-bg">{nChips}</span>}
+                {nChips > 0 && <span className="rounded-full bg-accent px-1.5 text-xs font-semibold text-white">{nChips}</span>}
               </button>
             )}
             <ColumnPicker page={page} results={results} prefs={prefs} setPrefs={setPrefs} />
@@ -434,7 +432,7 @@ function MobileWorkspace() {
         {PAGES.filter((p) => ['unit', 'spell', 'item', 'site'].includes(p.id)).map((p) => (
           <button
             key={p.id}
-            className={'flex flex-1 flex-col items-center justify-center gap-0.5 text-[10px] ' + (pageId === p.id ? 'text-accent' : 'text-muted')}
+            className={'flex flex-1 flex-col items-center justify-center gap-0.5 text-xs ' + (pageId === p.id ? 'text-accent' : 'text-muted')}
             onClick={() => useView.getState().setPage(p.id)}
             aria-current={pageId === p.id ? 'page' : undefined}
           >
@@ -443,7 +441,7 @@ function MobileWorkspace() {
           </button>
         ))}
         <button
-          className={'flex flex-1 flex-col items-center justify-center gap-0.5 text-[10px] ' + (!['unit', 'spell', 'item', 'site'].includes(pageId) ? 'text-accent' : 'text-muted')}
+          className={'flex flex-1 flex-col items-center justify-center gap-0.5 text-xs ' + (!['unit', 'spell', 'item', 'site'].includes(pageId) ? 'text-accent' : 'text-muted')}
           onClick={() => setPagesOpen(true)}
         >
           <LayoutGrid size={18} />

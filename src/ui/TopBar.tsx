@@ -1,8 +1,8 @@
 import * as Dropdown from '@radix-ui/react-dropdown-menu';
-import { Check, Monitor, Moon, Package, PanelLeft, Search, Settings, Sun } from 'lucide-react';
+import { Check, Package, PanelLeft, Search, Settings } from 'lucide-react';
 import { useData } from '../state/data';
 import { useMods } from '../state/mods';
-import { useSettings, type Theme } from '../state/settings';
+import { useSettings } from '../state/settings';
 import { useGlobalSearch } from './GlobalSearch';
 import { useModsDialog } from './ModsDialog';
 import { ShortcutHelp } from './Shortcuts';
@@ -17,7 +17,7 @@ export function TopBar({ onToggleSidebar, compact }: { onToggleSidebar?: () => v
   const warnings = messages.length - errors;
 
   return (
-    <header className="flex h-12 shrink-0 items-center gap-2 border-b border-line bg-panel px-2 sm:px-3">
+    <header className="topbar flex h-12 shrink-0 items-center gap-2 border-b border-line bg-panel px-2 sm:px-3">
       {onToggleSidebar && (
         <button className="btn-ghost" onClick={onToggleSidebar} title="Toggle sidebar" aria-label="Toggle sidebar">
           <PanelLeft size={18} />
@@ -66,11 +66,6 @@ function SettingsMenu() {
   const s = useSettings();
   const item = 'flex cursor-pointer select-none items-center gap-2 rounded px-2 py-1.5 text-sm outline-none data-[highlighted]:bg-row-hover data-[disabled]:opacity-40';
   const check = (on: boolean) => <span className="flex w-4 justify-center">{on && <Check size={14} className="text-accent" />}</span>;
-  const themes: [Theme, string, typeof Sun][] = [
-    ['system', 'System', Monitor],
-    ['light', 'Light', Sun],
-    ['dark', 'Dark', Moon],
-  ];
 
   return (
     <Dropdown.Root>
@@ -79,18 +74,6 @@ function SettingsMenu() {
       </Dropdown.Trigger>
       <Dropdown.Portal>
         <Dropdown.Content align="end" sideOffset={6} className="z-50 w-72 rounded-lg border border-line bg-panel p-1.5 shadow-xl animate-in">
-          <Dropdown.Label className="section-label px-2 pb-1 pt-1">Theme</Dropdown.Label>
-          <div className="grid grid-cols-3 gap-1 px-1 pb-1">
-            {themes.map(([t, label, Icon]) => (
-              <button
-                key={t}
-                className={'flex flex-col items-center gap-0.5 rounded-md border py-1.5 text-xs ' + (s.theme === t ? 'border-accent bg-accent/10' : 'border-line hover:bg-row-hover')}
-                onClick={() => s.set({ theme: t })}
-              >
-                <Icon size={15} /> {label}
-              </button>
-            ))}
-          </div>
           <Dropdown.CheckboxItem className={item} checked={s.hideDescriptions} onCheckedChange={(v) => s.set({ hideDescriptions: v })} onSelect={(e) => e.preventDefault()}>
             {check(s.hideDescriptions)} Hide in-game descriptions
           </Dropdown.CheckboxItem>
@@ -101,7 +84,7 @@ function SettingsMenu() {
             {check(s.ctrlOpensCard)}
             <span>
               Hold Ctrl to open a new card
-              <span className="block text-[11px] text-muted">a plain click on a row reuses one card</span>
+              <span className="block text-xs text-muted">a plain click on a row reuses one card</span>
             </span>
           </Dropdown.CheckboxItem>
 
@@ -111,7 +94,7 @@ function SettingsMenu() {
             {check(s.advanced)}
             <span>
               Advanced mode
-              <span className="block text-[11px] text-muted">ids, modder details, database keys, property and effect filters</span>
+              <span className="block text-xs text-muted">ids, modder details, database keys, property and effect filters</span>
             </span>
           </Dropdown.CheckboxItem>
           <Dropdown.CheckboxItem className={item} disabled={!s.advanced} checked={s.customJs} onCheckedChange={(v) => s.set({ customJs: v })} onSelect={(e) => e.preventDefault()}>

@@ -60,7 +60,7 @@ export function EventEligibility({ values, set, DMI, defaultOpen }: EventEligibi
         )}
       </div>
       {stats && (
-        <div className="px-2 pb-1.5 text-[11px] text-muted" title="possible = no requirement fails; eligible = every requirement is modelled and met">
+        <div className="px-2 pb-1.5 text-xs text-muted" title="possible = no requirement fails; eligible = every requirement is modelled and met">
           {stats.possible} of {stats.total} possible · {stats.eligible} fully eligible
         </div>
       )}
@@ -216,7 +216,7 @@ export function EventEligibility({ values, set, DMI, defaultOpen }: EventEligibi
 function Row({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
   return (
     <div>
-      <div className="mb-1 text-[11px] text-muted" title={hint}>
+      <div className="mb-1 text-xs text-muted" title={hint}>
         {label}
       </div>
       {children}
@@ -247,7 +247,7 @@ function Choice({ value, options, onChange }: { value: string; options: [string,
           key={val}
           role="radio"
           aria-checked={value === val}
-          className={'flex-1 rounded px-2 py-1 text-xs transition-colors ' + (value === val ? 'bg-accent text-white shadow-sm dark:text-bg' : 'text-muted hover:text-fg')}
+          className={'flex-1 rounded px-2 py-1 text-xs transition-colors ' + (value === val ? 'bg-accent text-white shadow-sm' : 'text-muted hover:text-fg')}
           onClick={() => onChange(val)}
         >
           {label}
@@ -321,11 +321,11 @@ function Stepper({
       <button className="flex items-center gap-0.5 px-0.5 text-muted hover:text-fg" onClick={() => step(-1)} aria-label={`More ${left}`} title={`towards ${left}`}>
         <Minus size={11} />
       </button>
-      <span className="w-16 shrink-0 truncate text-[11px] text-muted">{left}</span>
+      <span className="w-16 shrink-0 truncate text-xs text-muted">{left}</span>
       <button className="min-w-0 flex-1 truncate text-center font-medium tabular-nums" onClick={() => onChange(undefined)} title={set ? 'click to clear' : 'not set'}>
         {set ? show(n) : <span className="text-muted">any</span>}
       </button>
-      <span className="w-16 shrink-0 truncate text-right text-[11px] text-muted">{right}</span>
+      <span className="w-16 shrink-0 truncate text-right text-xs text-muted">{right}</span>
       <button className="flex items-center gap-0.5 px-0.5 text-muted hover:text-fg" onClick={() => step(1)} aria-label={`More ${right}`} title={`towards ${right}`}>
         <Plus size={11} />
       </button>
@@ -381,11 +381,11 @@ export function EligibilityBadge({ o, filters, DMI, showOdds }: { o: any; filter
   const odds = showOdds ? eventOdds(o, s) : null;
   return (
     <span className="inline-flex items-center gap-1">
-      <span className={'whitespace-nowrap rounded border px-1 py-px text-[11px] ' + TONE[sum.tone]} title={sum.title}>
+      <span className={'whitespace-nowrap rounded border px-1 py-px text-xs ' + TONE[sum.tone]} title={sum.title}>
         {sum.text}
       </span>
       {odds && (
-        <span className="whitespace-nowrap text-[11px] text-muted" title={odds.parts.join('\n')}>
+        <span className="whitespace-nowrap text-xs text-muted" title={odds.parts.join('\n')}>
           {odds.text}
         </span>
       )}

@@ -3,54 +3,40 @@
 @tailwind utilities;
 
 /* ------------------------------------------------------------------------------------------
-   Theme tokens (RGB triplets so tailwind can apply alpha). Warm parchment light theme and a
-   deep slate / brass dark theme.
+   Theme tokens (RGB triplets so tailwind can apply alpha). One theme: the game's art is
+   mid-dark pixel art without outlines, which reads on parchment and melts into dark panels.
+   Every text colour keeps a contrast of at least 4.4 on every surface.
 ------------------------------------------------------------------------------------------- */
 :root {
-  --bg: 246 242 234;
-  --panel: 252 250 245;
-  --raised: 255 255 255;
-  --line: 222 213 196;
-  --fg: 38 32 26;
-  --muted: 118 106 92;
-  --accent: 152 64 34;
-  --good: 46 125 80;
-  --bad: 190 50 50;
-  --mid: 150 100 0;
-  --link: 40 92 160;
-  --row-alt: 252 250 245;
-  --row-hover: 240 232 216;
-  --row-active: 233 219 192;
-  --stat-bg: 245 239 228;
-  /* backing for game art: mid-dark pixel art with hard alpha and no outlines reads fine on
-     parchment but melts into the dark theme, so dark mode rims small art (halo) and lights
-     up the area behind large art (glow) */
-  --art-halo: 0 0 0 / 0;
-  --art-glow: 255 255 255 / 0;
-  --art-halo-filter: none;
-  color-scheme: light;
+  --bg: 228 218 197;
+  --panel: 241 234 219;
+  --raised: 250 246 236;
+  --line: 190 173 142;
+  --fg: 33 26 19;
+  --muted: 88 73 55;
+  --accent: 130 44 24;
+  --good: 30 92 52;
+  --bad: 156 30 30;
+  --mid: 116 74 0;
+  --purple: 104 54 152;
+  --link: 28 70 130;
+  --row-alt: 234 225 207;
+  --row-hover: 223 210 182;
+  --row-active: 213 193 152;
+  --stat-bg: 233 224 206;
+  color-scheme: only light;
 }
-.dark {
-  --bg: 17 20 25;
-  --panel: 24 28 35;
-  --raised: 31 36 45;
-  --line: 48 55 67;
-  --fg: 229 225 216;
-  --muted: 150 147 138;
-  --accent: 222 168 86;
-  --good: 110 200 140;
-  --bad: 240 110 110;
-  --mid: 230 190 80;
-  --link: 125 175 240;
-  --row-alt: 24 28 35;
-  --row-hover: 33 39 49;
-  --row-active: 52 46 34;
-  --stat-bg: 30 35 44;
-  --art-halo: 236 226 205 / 0.5;
-  --art-glow: 236 226 205 / 0.2;
-  --art-halo-filter: drop-shadow(1px 0 0 rgb(var(--art-halo))) drop-shadow(-1px 0 0 rgb(var(--art-halo)))
-    drop-shadow(0 1px 0 rgb(var(--art-halo))) drop-shadow(0 -1px 0 rgb(var(--art-halo)));
-  color-scheme: dark;
+/* the top bar is dark: the same tokens, reversed */
+.topbar {
+  --panel: 44 33 24;
+  --raised: 62 48 36;
+  --line: 92 72 52;
+  --fg: 240 229 206;
+  --muted: 196 178 148;
+  --accent: 226 180 96;
+  --bad: 240 110 100;
+  --row-hover: 72 56 42;
+  color: rgb(var(--fg));
 }
 
 html,
@@ -59,7 +45,7 @@ body,
   height: 100%;
 }
 html {
-  font-size: 14px;
+  font-size: 15px;
 }
 body {
   @apply bg-bg text-fg font-sans antialiased;
@@ -69,9 +55,12 @@ body {
   scrollbar-width: thin;
   scrollbar-color: rgb(var(--line)) transparent;
 }
-:focus-visible {
-  outline: 2px solid rgb(var(--accent));
-  outline-offset: 1px;
+/* in the base layer, so controls with their own focus style can turn it off */
+@layer base {
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 1px;
+  }
 }
 button {
   -webkit-tap-highlight-color: transparent;
@@ -85,7 +74,7 @@ button {
 @layer components {
 /* form controls */
 .input {
-  @apply w-full rounded-md border border-line bg-raised px-2.5 py-1.5 text-sm text-fg placeholder:text-muted/70;
+  @apply w-full rounded-md border border-line bg-raised px-2.5 py-1.5 text-sm text-fg placeholder:text-muted;
   @apply focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25;
 }
 .btn {
@@ -98,17 +87,14 @@ button {
 .btn-primary {
   @apply inline-flex items-center justify-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-sm font-medium text-white transition-opacity hover:opacity-90;
 }
-.dark .btn-primary {
-  @apply text-bg;
-}
 .chip {
   @apply inline-flex items-center gap-1 rounded-full border border-line bg-raised px-2 py-0.5 text-xs text-fg;
 }
 .kbd {
-  @apply rounded border border-line bg-raised px-1 font-mono text-[10px] text-muted;
+  @apply rounded border border-line bg-raised px-1 font-mono text-xs text-muted;
 }
 .key-hint {
-  @apply pointer-events-none font-mono text-[10px] font-normal leading-none text-muted/50;
+  @apply pointer-events-none font-mono text-xs font-normal leading-none text-muted/90;
 }
 /* no keyboard to speak of on touch screens */
 @media (pointer: coarse) {
@@ -117,7 +103,7 @@ button {
   }
 }
 .section-label {
-  @apply text-[11px] font-semibold uppercase tracking-wider text-muted;
+  @apply text-xs font-semibold uppercase tracking-wider text-muted;
 }
 }
 
@@ -165,6 +151,14 @@ button {
 .gemicon.Gem_B { background-image: url('/images/magicicons/Gem_B.png'); }
 .gemicon.Gem_H { background-image: url('/images/magicicons/Gem_H.png'); }
 .abilityicon.holy { background-image: url('/images/abilityicons/holy.png'); }
+/* the few icons that are too pale for parchment */
+.pathicon.Path_H,
+.abilityicon.holy {
+  filter: brightness(0.55) saturate(2);
+}
+.legacy .gicon img:is([src$='abil-holy.png'], [src$='abil-cold.png']) {
+  filter: brightness(0.7) saturate(1.3);
+}
 
 /* ------------------------------------------------------------------------------------------
    Results table
@@ -250,7 +244,7 @@ button {
 .grid-cell .summon-more,
 .grid-cell .summon-count {
   align-self: center;
-  font-size: 11px;
+  font-size: 12px;
   color: rgb(var(--muted));
 }
 .grid-cell .summon-count {
@@ -262,24 +256,6 @@ button {
   object-fit: contain;
 }
 
-/* art backing (see --art-halo / --art-glow): every piece of art gets the halo, large art also
-   sits in a spotlight (.art-spot) */
-.art-halo,
-.sprite-thumb,
-.chead-pic img,
-.legacy .ref-sprite,
-.pathicon,
-.gemicon,
-.abilityicon,
-.nflag,
-.grid-cell .summon-icon img,
-.legacy .gicon img {
-  filter: var(--art-halo-filter);
-}
-.art-spot {
-  background: radial-gradient(closest-side, rgb(var(--art-glow)), transparent);
-}
-
 /* ------------------------------------------------------------------------------------------
    Legacy detail html (rendered by the ported upstream renderers), restyled.
    Visibility classes are switched by root classes set from the settings menu:
@@ -288,7 +264,7 @@ button {
      .opt-nostatlabels -> unit card stats as icon + value only
 ------------------------------------------------------------------------------------------- */
 .legacy {
-  @apply text-[13px] leading-snug text-fg;
+  @apply text-sm leading-snug text-fg;
 }
 .legacy .hidden-row,
 .legacy .hidden-block,
@@ -322,7 +298,7 @@ button {
 .legacy .internal-block {
   color: rgb(var(--bad) / 0.8);
   font-family: ui-monospace, monospace;
-  font-size: 0.85em;
+  font-size: 0.86em;
 }
 .legacy .strange {
   background: rgb(64 224 208 / 0.18);
@@ -339,8 +315,8 @@ button {
   border-bottom-color: rgb(var(--link));
 }
 .legacy span.refid {
-  font-size: 0.75em;
-  opacity: 0.8;
+  font-size: 0.86em;
+  color: rgb(var(--muted));
 }
 .legacy .overlay-pin {
   display: none;
@@ -411,13 +387,12 @@ button {
   padding: 2px 8px;
 }
 .legacy .equip-table {
-  @apply my-2 w-full overflow-hidden rounded-md border border-line text-[12.5px];
+  @apply my-2 w-full overflow-hidden rounded-md border border-line text-[13px];
   border-collapse: separate;
   border-spacing: 0;
 }
 .legacy .equip-table tr:first-child td {
   @apply section-label bg-raised;
-  font-size: 10px;
 }
 .legacy .equip-table td {
   @apply border-b border-line/60 px-2 py-1;
@@ -452,7 +427,7 @@ button {
   min-width: 0;
 }
 .legacy .ustat {
-  @apply flex h-[1.4rem] items-center gap-1.5 text-[13px];
+  @apply flex h-[1.4rem] items-center gap-1.5;
 }
 .legacy .ustat .uicon {
   font-size: 15px;
@@ -496,15 +471,12 @@ button {
   align-items: center;
   justify-content: center;
   width: 1.15em;
-  filter: drop-shadow(0 1px 0 rgb(0 0 0 / 0.35));
 }
 .legacy .uicon svg {
   stroke-width: 2.2;
 }
 .legacy .gicon {
   width: 1.45em;
-  /* the art carries its own halo; the svg icons' drop shadow would double it */
-  filter: none;
 }
 .legacy .gicon img {
   width: 100%;
@@ -523,7 +495,6 @@ button {
 }
 .legacy .uslot .gicon {
   width: 100%;
-  filter: none;
 }
 .legacy .uslots {
   @apply mt-1.5 flex flex-wrap gap-1 border-t border-line/60 pt-1.5;
@@ -534,7 +505,7 @@ button {
   box-shadow: inset 0 0 0 1px rgb(var(--line)), inset 0 1px 3px rgb(0 0 0 / 0.25);
 }
 .legacy .uicons {
-  @apply mt-1.5 flex flex-wrap items-center gap-1 text-[12.5px];
+  @apply mt-1.5 flex flex-wrap items-center gap-1 text-[13px];
 }
 .legacy .upaths {
   @apply mr-1 inline-flex items-center gap-0.5 font-semibold tabular-nums;
@@ -562,9 +533,8 @@ button {
 }
 .legacy .uequip {
   @apply mt-2 flex flex-wrap items-start gap-x-6 gap-y-1 rounded-md px-2.5 py-1.5;
-  color: #2b2218;
-  background: linear-gradient(180deg, #ecdfc2 0%, #dccaa5 100%);
-  box-shadow: inset 0 0 0 1px #b39a6c, 0 1px 2px rgb(0 0 0 / 0.25);
+  background: rgb(var(--raised));
+  box-shadow: inset 0 0 0 1px rgb(var(--line));
 }
 .legacy .uequip .equip-table {
   @apply my-0 w-auto border-0;
@@ -572,18 +542,9 @@ button {
 }
 .legacy .uequip .equip-table tr:first-child td {
   background: transparent;
-  color: #6e5c43;
 }
 .legacy .uequip .equip-table td {
-  border-color: rgb(110 92 67 / 0.25);
   padding: 2px 6px 2px 0;
-}
-.legacy .uequip a.ref {
-  color: #2b4f86;
-  border-bottom-color: rgb(43 79 134 / 0.3);
-}
-.legacy .uequip .refid {
-  color: #6e5c43;
 }
 @container (max-width: 560px) {
   .legacy .ucard-top {
@@ -638,7 +599,7 @@ button {
   @apply my-2 flex flex-wrap gap-1;
 }
 .legacy .flag-list .flag {
-  @apply rounded-full border border-line bg-raised px-2 py-0.5 text-[11.5px];
+  @apply rounded-full border border-line bg-raised px-2 py-0.5 text-xs;
 }
 
 /* footer */
@@ -646,12 +607,11 @@ button {
   @apply border-t border-line px-4 py-3;
 }
 .legacy .overlay-footer p.firstline {
-  @apply text-[12.5px];
   margin: 0 0 0.35rem;
 }
 .legacy .overlay-descr,
 .legacy .overlay-details {
-  @apply mt-2 text-[13px] leading-relaxed;
+  @apply mt-2 leading-relaxed;
 }
 .legacy .overlay-descr p,
 .legacy .overlay-details p {
@@ -681,7 +641,7 @@ button {
   @apply cursor-pointer select-none font-medium text-muted;
 }
 .legacy p.mod-cmds {
-  @apply mt-1 font-mono text-[11px] leading-snug;
+  @apply mt-1 font-mono text-xs leading-snug;
   color: rgb(var(--link));
 }
 .legacy .mod-error {
@@ -704,6 +664,10 @@ button {
 }
 
 /* independents (population types) */
+/* sits between .overlay-main and .overlay-footer, so it needs their side padding */
+.legacy .independents-section {
+  @apply px-4 pb-3;
+}
 .legacy .poptype-section p,
 .legacy .independents-section p {
   margin: 0 0 0.25rem;
@@ -712,7 +676,7 @@ button {
   @apply mb-1 flex flex-wrap gap-1;
 }
 .legacy .pt-badge {
-  @apply inline-block rounded-full border border-line bg-raised px-1.5 text-[10.5px] leading-4 text-muted;
+  @apply inline-block rounded-full border border-line bg-raised px-1.5 text-xs text-muted;
 }
 .legacy .pt-badge.pt-warn {
   border-color: rgb(var(--accent) / 0.5);
@@ -726,10 +690,10 @@ button {
   @apply mb-1 inline-block rounded px-2 py-0.5 text-xs;
 }
 .legacy .pt-note {
-  @apply mt-1 text-[12px] text-muted;
+  @apply mt-1 text-[13px] text-muted;
 }
 .legacy .pt-unused {
-  @apply text-[12px] text-muted;
+  @apply text-[13px] text-muted;
 }
 .legacy .pt-commander {
   @apply flex flex-wrap items-center gap-x-2;
@@ -747,20 +711,20 @@ button {
 }
 
 .legacy table.pt-garrison-table th.pt-group {
-  @apply pt-1.5 text-left text-[11px] font-medium text-muted;
+  @apply pt-1.5 text-left text-xs font-medium text-muted;
 }
 .legacy .pt-rare {
-  @apply mt-1 text-[12px] text-muted;
+  @apply mt-1 text-[13px] text-muted;
 }
 .legacy .pt-rare summary {
   @apply cursor-pointer;
 }
 
-/* compare view: highlight differing values */
+/* compare view: highlight differing values; blue, as the accent looks like the red of "worst" */
 .legacy .cmp-diff td,
 .legacy [data-key].cmp-diff {
-  box-shadow: inset 0 0 0 1px rgb(var(--accent) / 0.7);
-  background: rgb(var(--accent) / 0.1) !important;
+  box-shadow: inset 0 0 0 1px rgb(var(--link) / 0.7);
+  background: rgb(var(--link) / 0.1) !important;
 }
 /* numeric differences ranked: best / in between / worst */
 .legacy .cmp-best td,
@@ -840,20 +804,12 @@ button {
     0 1px 2px rgb(0 0 0 / 0.08),
     0 12px 32px -8px rgb(0 0 0 / 0.28);
 }
-.dark .float-card {
-  box-shadow:
-    0 1px 2px rgb(0 0 0 / 0.3),
-    0 14px 36px -8px rgb(0 0 0 / 0.6);
-}
 .float-card-title:active {
   cursor: grabbing;
 }
 .float-card-loose {
   outline: 1.5px dashed rgb(var(--accent) / 0.7);
   outline-offset: -1.5px;
-}
-.float-card .legacy {
-  font-size: 12.5px;
 }
 .float-card-resize {
   background: linear-gradient(135deg, transparent 50%, rgb(var(--muted) / 0.45) 50%, transparent 62%, rgb(var(--muted) / 0.45) 62%, transparent 74%);
@@ -891,11 +847,6 @@ button {
   }
 }
 
-/* hover preview card */
-.preview-card .legacy {
-  font-size: 12px;
-}
-
 @keyframes fade-in {
   from {
     opacity: 0;
@@ -929,7 +880,7 @@ button {
   @apply pb-2;
 }
 .legacy .calc-head {
-  @apply flex cursor-pointer flex-wrap items-baseline gap-x-2 text-[13px];
+  @apply flex cursor-pointer flex-wrap items-baseline gap-x-2;
   list-style: none;
 }
 .legacy .calc-section[open] > .calc-head {
@@ -955,13 +906,12 @@ button {
 .legacy .calc-head .uicon {
   align-self: center;
   color: rgb(var(--accent));
-  filter: none;
 }
 .legacy .calc-title {
   @apply font-semibold;
 }
 .legacy .calc-legend {
-  @apply text-[11.5px] text-muted;
+  @apply text-xs text-muted;
 }
 .legacy .calc-grid {
   display: grid;
@@ -994,7 +944,7 @@ button {
   max-width: min(340px, calc(100vw - 16px));
   padding: 0.5rem 0.65rem;
   pointer-events: none;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.4;
   color: #e6dfcf;
   background: rgba(16, 13, 9, 0.96);
@@ -1008,7 +958,7 @@ button {
   padding-bottom: 0.2rem;
   border-bottom: 1px solid rgba(138, 109, 59, 0.55);
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.03em;
   color: #e2be6e;
@@ -1075,7 +1025,7 @@ button {
   gap: 3px;
   padding: 0 6px;
   border-radius: 9px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 17px;
   white-space: nowrap;
@@ -1088,13 +1038,12 @@ button {
 .ev-kind-good { color: rgb(var(--good)); background: rgb(var(--good) / 0.13); border-color: rgb(var(--good) / 0.35); }
 .ev-kind-bad { color: rgb(var(--bad)); background: rgb(var(--bad) / 0.12); border-color: rgb(var(--bad) / 0.35); }
 .ev-kind-always { color: rgb(var(--muted)); background: rgb(var(--muted) / 0.12); border-color: rgb(var(--muted) / 0.3); }
-.ev-kind-global { color: rgb(128 72 182); background: rgb(128 72 182 / 0.12); border-color: rgb(128 72 182 / 0.35); }
-.dark .ev-kind-global { color: rgb(190 150 245); background: rgb(190 150 245 / 0.12); border-color: rgb(190 150 245 / 0.35); }
+.ev-kind-global { color: rgb(var(--purple)); background: rgb(var(--purple) / 0.12); border-color: rgb(var(--purple) / 0.35); }
 .ev-story {
   display: inline-block;
   padding: 0 5px;
   border-radius: 4px;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 16px;
   color: rgb(var(--accent));
   border: 1px solid rgb(var(--accent) / 0.45);
@@ -1133,10 +1082,10 @@ button {
 .evi svg { stroke-width: 2.2; }
 .evi-t { color: rgb(var(--muted)); }
 .evi-r-units, .evi-r-commander { color: rgb(var(--good)); background: rgb(var(--good) / 0.12); }
-.evi-r-item, .evi-r-gems, .evi-r-boost { color: rgb(150 90 200); background: rgb(150 90 200 / 0.13); }
-.evi-r-gold { color: rgb(190 140 20); background: rgb(190 140 20 / 0.15); }
+.evi-r-item, .evi-r-gems, .evi-r-boost { color: rgb(var(--purple)); background: rgb(var(--purple) / 0.13); }
+.evi-r-gold { color: rgb(var(--mid)); background: rgb(var(--mid) / 0.15); }
 .evi-r-site, .evi-r-scale, .evi-r-dominion { color: rgb(var(--accent)); background: rgb(var(--accent) / 0.12); }
-.evi-r-world { color: rgb(128 72 182); background: rgb(128 72 182 / 0.12); }
+.evi-r-world { color: rgb(var(--purple)); background: rgb(var(--purple) / 0.12); }
 .evi-r-harm { color: rgb(var(--bad)); background: rgb(var(--bad) / 0.16); }
 .evi-r-storyflag { color: rgb(var(--fg) / 0.8); }
 
@@ -1154,7 +1103,7 @@ button {
   border-radius: 999px;
   border: 1px solid rgb(var(--line));
   background: rgb(var(--raised));
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 18px;
   color: rgb(var(--muted));
   transition: color 0.1s, border-color 0.1s, background 0.1s;
@@ -1170,21 +1119,14 @@ button {
 .filter-chip.evi-r-harm .filter-chip-icon { color: rgb(var(--bad)); }
 .filter-chip.ev-kind-good { color: rgb(var(--good)); }
 .filter-chip.ev-kind-bad { color: rgb(var(--bad)); }
-.filter-chip.ev-kind-global { color: rgb(128 72 182); }
-.dark .filter-chip.ev-kind-global { color: rgb(190 150 245); }
+.filter-chip.ev-kind-global { color: rgb(var(--purple)); }
 /* ---- end event table ---- */
 /* ---- event card ---- */
 /* The event detail card (src/ui/eventCard.ts): badges, readable rows and the story map. */
-:root {
-  --evc-global: 128 72 182;
-}
-.dark {
-  --evc-global: 190 150 245;
-}
 .legacy .evc-kind-good { --evc-c: var(--good); }
 .legacy .evc-kind-bad { --evc-c: var(--bad); }
 .legacy .evc-kind-always { --evc-c: var(--muted); }
-.legacy .evc-kind-global { --evc-c: var(--evc-global); }
+.legacy .evc-kind-global { --evc-c: var(--purple); }
 .legacy .evc-badge {
   display: inline-flex;
   align-items: baseline;
@@ -1195,7 +1137,7 @@ button {
   border: 1px solid rgb(var(--line));
   background: rgb(var(--stat-bg));
   color: rgb(var(--muted));
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   font-weight: 600;
   line-height: 1.5;
   vertical-align: baseline;
@@ -1228,7 +1170,7 @@ button {
 }
 .legacy .evc-note {
   color: rgb(var(--muted));
-  font-size: 0.85em;
+  font-size: 0.86em;
 }
 .legacy table.overlay-table tr.evc-guess th {
   text-decoration: underline dotted rgb(var(--muted));
@@ -1246,7 +1188,7 @@ button {
 }
 .legacy .evc-map-title {
   margin: 0;
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -1257,7 +1199,7 @@ button {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.3rem 0.5rem;
-  font-size: 0.85em;
+  font-size: 0.86em;
   color: rgb(var(--muted));
 }
 .legacy .evc-map-flags {
@@ -1274,7 +1216,7 @@ button {
 }
 .legacy .evc-more-list { margin-top: 0.4rem; }
 .legacy .evc-map-label {
-  font-size: 0.7rem;
+  font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -1317,7 +1259,7 @@ button {
   flex-wrap: wrap;
   gap: 0.15rem 0.5rem;
   margin-top: 0.15rem;
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   color: rgb(var(--muted));
 }
 .legacy .evc-node-meta .evc-kind-label { color: rgb(var(--evc-c)); }
@@ -1339,7 +1281,7 @@ button {
   border-radius: 4px;
   background: rgb(var(--stat-bg));
   color: rgb(var(--fg));
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   line-height: 1.5;
 }
 .legacy .evc-arrow {
@@ -1375,7 +1317,7 @@ button {
   color: rgb(var(--muted));
 }
 .legacy .evc-hop-via {
-  font-size: 0.85em;
+  font-size: 0.86em;
   color: rgb(var(--muted));
 }
 .legacy .evc-hop-via::after { content: ' →'; }
@@ -1392,20 +1334,20 @@ button {
   padding: 0 4px;
   border: 1px solid rgb(var(--line));
   border-radius: 4px;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 16px;
   white-space: nowrap;
 }
 .elig-badge.elig-good { border-color: rgb(var(--good) / 0.6); color: rgb(var(--good)); background: rgb(var(--good) / 0.1); }
 .elig-badge.elig-bad { border-color: rgb(var(--bad) / 0.6); color: rgb(var(--bad)); background: rgb(var(--bad) / 0.1); }
 .elig-badge.elig-unknown { color: rgb(var(--muted)); }
-.elig-details { margin: 6px 0; font-size: 12px; }
+.elig-details { margin: 6px 0; font-size: 13px; }
 .elig-details .elig-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 2px; }
-.elig-details .elig-odds { font-size: 11px; opacity: 0.8; cursor: help; }
+.elig-details .elig-odds { font-size: 12px; color: rgb(var(--muted)); cursor: help; }
 .elig-details ul { margin: 0; padding: 0; list-style: none; }
 .elig-details li { display: flex; gap: 4px; line-height: 1.35; }
 .elig-details .elig-mark { width: 1em; flex-shrink: 0; text-align: center; }
 .elig-details li.elig-good .elig-mark { color: rgb(var(--good)); }
 .elig-details li.elig-bad { color: rgb(var(--bad)); }
-.elig-details li.elig-unknown { opacity: 0.7; }
+.elig-details li.elig-unknown { color: rgb(var(--muted)); }
 /* ---- end event eligibility ---- */

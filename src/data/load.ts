@@ -23,6 +23,7 @@ import { installCarries, snapshotStartItemClasses } from './extensions/carries';
 import { installIndependents, loadVanillaPoptypes } from './extensions/independents';
 import { installIndependentsPage } from './extensions/independentsPage';
 import { installEvents } from './extensions/events';
+import { applyCorrections, correctSprites } from './extensions/corrections';
 
 export type DMI = any;
 
@@ -44,6 +45,8 @@ export interface LoadOptions {
   /** Fetches a game data file (path relative to the site root, e.g. "gamedata/BaseU.csv"). */
   fetchText: (path: string) => Promise<string>;
   mods?: ModFile[];
+  /** false loads dom6inspector's data as it is, which the golden suite compares with upstream */
+  corrections?: boolean;
   onProgress?: (stage: string, fraction: number) => void;
 }
 
@@ -136,8 +139,11 @@ export async function loadData(opts: LoadOptions): Promise<DMI> {
 
   progress('Parsing tables', 0);
   await tick();
-  TABLES.forEach(([key, , k1, k2, lookupName], i) => {
-    modctx[key] = parseTextToTable(texts[i]);
+  const corrected = opts.corrections ?? true;
+  const tables = new Map(TABLES.map(([, file], i) => [file, parseTextToTable(texts[i])]));
+  if (corrected) applyCorrections((file) => tables.get(file)!);
+  TABLES.forEach(([key, file, k1, k2, lookupName]) => {
+    modctx[key] = tables.get(file);
     if (k1) modctx[lookupName ?? key + '_lookup'] = createLookup(modctx[key], k1, k2);
   });
   modctx.school_lookup = DMI.modconstants[15];
@@ -155,6 +161,8 @@ export async function loadData(opts: LoadOptions): Promise<DMI> {
   DMI.MNation.prepareData_PreMod();
   DMI.MMerc.prepareData_PreMod();
   DMI.MEvent.prepareData_PreMod();
+
+  if (corrected) correctSprites(modctx.unitdata);
 
   loadVanillaPoptypes(DMI); // vanilla population types go through the mod parser first, so mods edit them
 

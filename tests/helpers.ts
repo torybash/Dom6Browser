@@ -15,3 +15,8 @@ export function vanilla() {
 export function withMods(mods: ModFile[]) {
   return loadData({ fetchText, mods });
 }
+
+/** dom6inspector's own data, without this app's corrections: what the golden fixtures were made from. */
+export function uncorrected(mods: ModFile[] = []) {
+  return loadData({ fetchText, mods, corrections: false });
+}

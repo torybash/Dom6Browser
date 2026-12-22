@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { KINDS, normalizeHtml, serializeEntity } from './golden/normalize.mjs';
-import { vanilla, withMods } from './helpers';
+import { uncorrected } from './helpers';
 
 const fixture = (name: string) => join(__dirname, 'golden', 'fixtures', name);
 
@@ -18,9 +18,9 @@ const IGNORED_FIELDS: Record<string, string[]> = {
   armor: ['protval'],
 };
 
-paritySuite('vanilla', 'vanilla.json', () => vanilla());
+paritySuite('vanilla', 'vanilla.json', () => uncorrected());
 paritySuite('with golden-test.dm', 'mods.json', () =>
-  withMods([
+  uncorrected([
     {
       name: 'golden-test.dm',
       text: readFileSync(join(__dirname, 'golden', 'mods', 'golden-test.dm'), 'utf8'),

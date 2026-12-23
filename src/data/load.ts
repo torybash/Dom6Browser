@@ -23,7 +23,7 @@ import { installCarries, snapshotStartItemClasses } from './extensions/carries';
 import { installIndependents, loadVanillaPoptypes } from './extensions/independents';
 import { installIndependentsPage } from './extensions/independentsPage';
 import { installEvents } from './extensions/events';
-import { applyCorrections, correctSprites, dropUnknownLabels } from './extensions/corrections';
+import { applyCorrections, dropUnknownLabels } from './extensions/corrections';
 
 export type DMI = any;
 
@@ -164,8 +164,6 @@ export async function loadData(opts: LoadOptions): Promise<DMI> {
   DMI.MNation.prepareData_PreMod();
   DMI.MMerc.prepareData_PreMod();
   DMI.MEvent.prepareData_PreMod();
-
-  if (corrected) correctSprites(modctx.unitdata);
 
   loadVanillaPoptypes(DMI); // vanilla population types go through the mod parser first, so mods edit them
 

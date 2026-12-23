@@ -29,8 +29,6 @@ export interface Corrections {
   attributes: { file: string; id: number; attribute: number; value: number; note?: string }[];
   /** names for flags that are new */
   labels: { file: string; id: number; name: string }[];
-  /** unit id -> the unit id whose picture dom6inspector has for it, or null when it has none */
-  sprites: Record<string, number | null>;
 }
 
 export const CORRECTIONS = correctionsJson as unknown as Corrections;
@@ -88,17 +86,4 @@ export function applyCorrections(table: (file: string) => Row[], c: Corrections 
 /** Drops labels that say only "<Unknown>", which a browser takes for a tag. Such a weapon then shows "Special". */
 export function dropUnknownLabels(labels: Row[]): void {
   labels.splice(0, labels.length, ...labels.filter((r) => r.bit_name?.trim() !== '<Unknown>'));
-}
-
-/**
- * dom6inspector's pictures are named by the unit ids of its game version. An id that means another unit now
- * needs another picture.
- * `units` are the rows after the legacy PreMod step, which gives each its sprite object.
- */
-export function correctSprites(units: Row[], c: Corrections = CORRECTIONS): void {
-  for (const u of units) {
-    const id = String(u.id);
-    // dom6inspector has no picture 0, so the missing-image placeholder shows
-    if (id in c.sprites) u.sprite.unitid = c.sprites[id] ?? 0;
-  }
 }

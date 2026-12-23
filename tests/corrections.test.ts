@@ -6,7 +6,7 @@ import type { Row } from '../src/data/tsv';
 import { vanilla } from './helpers';
 
 const EMPTY: Corrections = {
-  gameVersion: '2', dataVersion: '1', cells: [], rows: [], attributes: [], labels: [], sprites: {},
+  gameVersion: '2', dataVersion: '1', cells: [], rows: [], attributes: [], labels: [],
 };
 const cell = { file: 'BaseU.csv', id: 7, column: 'size', from: '8', to: '9' };
 
@@ -60,8 +60,7 @@ describe(`the corrections for Dominions ${CORRECTIONS.gameVersion}`, () => {
     expect(unitlookup['debug senpai'].id).toBe(4136);
     const html = spelllookup['summon brine bulls'].renderOverlay(spelllookup['summon brine bulls']);
     expect(html).toContain('Brine Bull');
-    expect(bull.renderOverlay(bull)).toContain('0000_1.png'); // not the picture of the unit that had its id
-    expect(unitlookup['debug senpai'].sprite.unitid).toBe(4135);
+    expect(bull.renderOverlay(bull)).toContain('4135_1.png');
   });
 
   it('shows the new flags', async () => {

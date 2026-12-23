@@ -1,5 +1,5 @@
 {
-  "_comment": "What Dominions 6 changed since the dom6inspector data was made, for the files that still come from it. The main tables, the nations and the events do not: scripts/extract-gamedata.py reads them from the game. Checked by scripts/check-gamedata.py, which also says when an entry is no longer needed. Copied into Dom6Browser by scripts/publish.py.",
+  "_comment": "What Dominions 6 changed since the dom6inspector data was made, for the files that still come from it. The main tables, the nations, the events, the descriptions and the pictures do not: scripts/extract-gamedata.py reads them from the game. Checked by scripts/check-gamedata.py, which also says when an entry is no longer needed. Copied into Dom6Browser by scripts/publish.py.",
   "gameVersion": "6.40",
   "dataVersion": "6.37",
   "cells": [],
@@ -7,10 +7,5 @@
   "attributes": [],
   "labels": [
     {"file": "site_terrain_types.csv", "id": 524288, "name": "Not in Flooded Caves"}
-  ],
-  "sprites": {
-    "4135": null,
-    "4136": 4135,
-    "4137": 4136
-  }
+  ]
 }

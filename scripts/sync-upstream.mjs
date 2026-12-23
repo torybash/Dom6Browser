@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// Fetches the upstream dom6inspector repo at the pinned SHA and copies its game data and images into
-// public/, then puts our own tables and descriptions (data/gamedata/, read from the game) over the ones they replace.
+// Fetches the upstream dom6inspector repo at the pinned SHA and copies its game data into public/, then puts our own
+// tables and descriptions (data/gamedata/, read from the game) over the ones they replace. The pictures (data/images/) are all our own.
 // Usage: npm run sync [-- --force]
 import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -34,11 +34,11 @@ if (force || currentSha() !== sha) {
   console.log(`vendor already at ${sha}`);
 }
 
-for (const dir of ['gamedata', 'images']) {
+for (const [from, dir] of [[vendor, 'gamedata'], [join(root, 'data'), 'images']]) {
   const dest = join(root, 'public', dir);
   rmSync(dest, { recursive: true, force: true });
-  cpSync(join(vendor, dir), dest, { recursive: true });
-  console.log(`Copied ${dir}/ -> public/${dir}/`);
+  cpSync(join(from, dir), dest, { recursive: true });
+  console.log(`Copied ${relative(root, join(from, dir))} -> public/${dir}/`);
 }
 
 const own = join(root, 'data', 'gamedata');

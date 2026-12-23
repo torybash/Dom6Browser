@@ -17,10 +17,11 @@ screenshots from Dom6Knowledge into it. Only data meant to be published belongs 
 
 ## Working here
 
-- `src/data/legacy/` is a near-mechanical port of dom6inspector. Keep its behaviour the same: the
-  golden suite compares it with the original. New behaviour goes in `src/data/extensions/`.
+- `src/data/legacy/` is a near-mechanical port of dom6inspector. New behaviour goes in `src/data/extensions/`.
+- `tests/snapshot.test.ts` pins every card. When it fails, first find out why. Update it with
+  `npx vitest run tests/snapshot.test.ts -u` only for a change you meant, or for new game data, and read the diff.
 - `src/data/` must not import from `src/ui/` or `src/state/`, so it keeps running outside the browser.
-- `data/gamedata/`, `data/images/`, `src/data/poptypes/`, `src/data/garrisons/`, `src/data/corrections/` and `tests/fixtures/ingame-values.json` are copies. Change them in
+- `data/gamedata/`, `data/images/`, `src/data/poptypes/`, `src/data/garrisons/` and `tests/fixtures/ingame-values.json` are copies. Change them in
   Dom6Knowledge and publish from there, never here.
 - Dominions Battle Helper downloads `data/independents.json` and `data/gamedata.zip` from the live site. Raise the
   `format` of `independents.json` when a change to either would break a reader.

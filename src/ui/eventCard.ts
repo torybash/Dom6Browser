@@ -1,5 +1,5 @@
 // Event detail card: readable additions around the legacy MEvent renderer.
-// The golden suite pins `o.renderOverlay(o)`, so legacy rendering is untouched. Here the renderer is called with
+// Legacy rendering, `o.renderOverlay(o)`, is untouched. Here the renderer is called with
 // a *view* of the event: opcode tokens renamed to their command names (`req_9600` -> `req_rare`), and the keys
 // this module explains better (story, chance, codes, delays, rarity, orders) taken out and rendered as rows of
 // our own. A story map of the event's chain links goes under the description.

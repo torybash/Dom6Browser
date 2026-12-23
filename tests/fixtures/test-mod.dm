@@ -1,4 +1,4 @@
--- Test mod used by the golden parity suite. Exercises select/new/copy commands,
+-- The test mod of the snapshot and feature tests. Exercises select/new/copy commands,
 -- multi-line strings, truncated commands, errors and warnings.
 #modname "Golden Test Mod"
 #description "A mod for testing

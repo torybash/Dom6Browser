@@ -10,5 +10,5 @@ export default defineConfig({
   build: { chunkSizeWarningLimit: 900 },
   // the ported upstream code has harmless duplicate keys in big object literals
   esbuild: { logOverride: { 'duplicate-object-key': 'silent' } },
-  test: { environment: 'node', include: ['tests/**/*.test.ts'], testTimeout: 60000 },
+  test: { environment: 'node', include: ['tests/**/*.test.ts'], testTimeout: 60000, hookTimeout: 60000 },
 });

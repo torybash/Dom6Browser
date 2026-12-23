@@ -22,6 +22,17 @@ describe('the names of effects, flags and enchantments', () => {
     expect(spell(755)).toMatch(/Cannot target terrain : \(Mountains, Border Mountains\)/); // Lost Land
   });
 
+  it('are there for the newer flags', () => {
+    expect(card(modctx.sitelookup[532])).toContain('Not in Flooded Caves');
+    expect(spell(1330)).toContain('Hidden Enchantment');
+  });
+
+  it('say what a weapon does', () => {
+    expect(card(modctx.wpnlookup[150])).toContain('Wound Chest');
+    expect(card(modctx.wpnlookup[263])).toContain('Catch in Net');
+    expect(card(modctx.wpnlookup[263])).not.toContain('Unknown');
+  });
+
   it('are there for every key of a spell, weapon or armor', () => {
     const rows = ['spell', 'weapon', 'armor'].flatMap((t) => modctx['attributes_by_' + t]);
     expect(rows.length).toBeGreaterThan(1000);

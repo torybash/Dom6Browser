@@ -1,9 +1,0 @@
-{
-  "_comment": "What Dominions 6 changed since the dom6inspector data was made, for the files that still come from it. None do any more: scripts/extract-gamedata.py makes them all. Copied into Dom6Browser by scripts/publish.py.",
-  "gameVersion": "6.40",
-  "dataVersion": "6.37",
-  "cells": [],
-  "rows": [],
-  "attributes": [],
-  "labels": []
-}

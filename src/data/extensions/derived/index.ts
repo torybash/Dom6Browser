@@ -1,6 +1,6 @@
 // New in this app: calculated unit values (see registry.ts). Each value is exposed on every unit object
 // as a lazy, non-enumerable property (e.g. o.calc_patrol), so sorting and property filters can use it
-// while legacy code, which only walks enumerable keys, and the golden parity tests never see it.
+// while legacy code, which only walks enumerable keys, never sees it.
 import type { DMI } from '../../load';
 import { readUnitInputs, recruitableCommanders, snapshotRawUnitFields, type RawUnitFields } from './inputs';
 import { UNIT_DERIVED, formatDerived, resolveConfidence } from './registry';

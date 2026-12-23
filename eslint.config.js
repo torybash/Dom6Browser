@@ -5,7 +5,7 @@ import globals from 'globals';
 
 export default tseslint.config(
   // src/data/legacy is a mechanical port of upstream code; it is checked by `npm run lint:legacy`
-  { ignores: ['dist', 'vendor', 'public', 'node_modules', 'src/data/legacy/**'] },
+  { ignores: ['dist', 'public', 'node_modules', 'src/data/legacy/**'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {

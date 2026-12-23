@@ -1,4 +1,4 @@
-// Ports of upstream loaddata.js parseTextToTable / createLookup.
+// Ports of parseTextToTable and createLookup in dom6inspector's loaddata.js.
 // Game data files are tab separated with a header row (despite the .csv extension).
 
 export type Row = Record<string, any>;
@@ -6,7 +6,7 @@ export type Row = Record<string, any>;
 /** Parses a TSV file into row objects. Empty cells are omitted; all values stay strings. */
 export function parseTextToTable(str: string): Row[] {
   const t: Row[] = [];
-  const lines = str.split('\n');
+  const lines = str.split(/\r?\n/); // git writes \r\n in a checkout on Windows
   const keynames = lines[0].split('\t');
 
   for (let i = 1; i < lines.length; i++) {
@@ -16,9 +16,8 @@ export function parseTextToTable(str: string): Row[] {
     const o: Row = {};
     for (let j = 0; j < keynames.length; j++) {
       const val = values[j];
-      // parity with upstream: a trailing "\r" stays on non-empty last cells, and short rows
-      // get keys with undefined values
-      if (val != '' && val != '\r') o[keynames[j]] = val;
+      // short rows get keys with undefined values
+      if (val != '') o[keynames[j]] = val;
     }
     t.push(o);
   }

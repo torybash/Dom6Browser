@@ -1,6 +1,6 @@
 // New in this app: table columns and filters for the Events page. Reads the event model `o.ev`
-// (src/data/extensions/events.ts) at render/filter time, so legacy event objects stay unchanged and
-// the golden suite never sees these values. Used by MEvent.grid (src/data/legacy/MEvent.ts).
+// (src/data/extensions/events.ts) at render/filter time, so legacy event objects stay
+// unchanged. Used by MEvent.grid (src/data/legacy/MEvent.ts).
 import {
   BookOpen, CalendarDays, Castle, Coins, Crown, Flag, Flame, Gem, Globe, Hourglass, Link, MapPin, Megaphone,
   Mountain, Scale, Skull, Sparkles, Swords, TrendingUp, User, Users, Wand,

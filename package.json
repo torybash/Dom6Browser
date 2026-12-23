@@ -5,13 +5,12 @@
   "license": "GPL-3.0-or-later",
   "type": "module",
   "scripts": {
-    "sync": "node scripts/sync-upstream.mjs",
+    "sync": "node scripts/sync-data.mjs",
     "dev": "vite",
     "data": "node scripts/build-data.mjs",
     "build": "tsc -b && npm run data && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "golden": "node tests/golden/dump-upstream.mjs && node tests/golden/dump-upstream.mjs tests/golden/mods/golden-test.dm",
     "typecheck": "tsc -b --noEmit",
     "lint": "eslint .",
     "lint:legacy": "eslint --no-config-lookup -c scripts/eslint.legacy.mjs src/data/legacy"
@@ -38,7 +37,6 @@
     "eslint": "^9.13.0",
     "eslint-plugin-react-hooks": "^5.0.0",
     "globals": "^15.11.0",
-    "jquery": "^1.12.4",
     "jsdom": "^25.0.1",
     "postcss": "^8.4.47",
     "prettier": "^3.3.3",

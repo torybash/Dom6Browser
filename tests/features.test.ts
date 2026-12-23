@@ -5,7 +5,7 @@ import { bitfields } from '../src/data/legacy/bits';
 import { parseTextToTable, createLookup } from '../src/data/tsv';
 import { vanilla, withMods } from './helpers';
 
-const modText = readFileSync(join(__dirname, 'golden', 'mods', 'golden-test.dm'), 'utf8');
+const modText = readFileSync(join(__dirname, 'fixtures', 'test-mod.dm'), 'utf8');
 
 describe('tsv', () => {
   it('parses tab separated rows, skipping empty cells and blank-id rows', () => {
@@ -77,7 +77,7 @@ describe('property search', () => {
 
 describe('mods', () => {
   it('applies changes, records mod commands and reports problems with line numbers', async () => {
-    const DMI = await withMods([{ name: 'golden-test.dm', text: modText }]);
+    const DMI = await withMods([{ name: 'test-mod.dm', text: modText }]);
     const m = DMI.modctx;
     expect(m.loadedmods).toEqual(['Golden Test Mod']);
     const warlock = m.unitlookup[89];

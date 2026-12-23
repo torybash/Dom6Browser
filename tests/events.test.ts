@@ -65,7 +65,7 @@ describe('event model', () => {
     expect(Math.max(...sizes)).toBeLessThan(100);
   });
 
-  it('is not an enumerable field (golden parity)', async () => {
+  it('is not an enumerable field', async () => {
     const DMI = await vanilla();
     expect(Object.keys(DMI.modctx.eventlookup[0])).not.toContain('ev');
   });

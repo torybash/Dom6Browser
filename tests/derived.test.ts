@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import * as F from '../src/data/extensions/derived/formulas';
 import { UNIT_DERIVED, formatDerived } from '../src/data/extensions/derived/registry';
 import type { UnitInputs } from '../src/data/extensions/derived/types';
-import { serializeEntity } from './golden/normalize.mjs';
+import { serializeEntity } from './entities';
 import { vanilla, withMods } from './helpers';
 
 const base: UnitInputs = {
@@ -102,7 +102,7 @@ describe('calculated values on loaded units', () => {
     expect(counts.castingenc).toBeGreaterThan(500);
   });
 
-  it('stays invisible to legacy code and the golden comparison', async () => {
+  it('stays invisible to legacy code', async () => {
     const DMI = await withMods([]);
     const units = DMI.modctx.unitdata;
     const before = units.map((o: any) => JSON.stringify(serializeEntity(o)));
@@ -114,8 +114,8 @@ describe('calculated values on loaded units', () => {
   });
 
   it('exists for modded units', async () => {
-    const text = readFileSync(join(__dirname, 'golden', 'mods', 'golden-test.dm'), 'utf8');
-    const DMI = await withMods([{ name: 'golden-test.dm', text }]);
+    const text = readFileSync(join(__dirname, 'fixtures', 'test-mod.dm'), 'utf8');
+    const DMI = await withMods([{ name: 'test-mod.dm', text }]);
     const o = DMI.modctx.unitlookup[5000];
     expect(o.name).toBe('Golden Warlock');
     expect(o.calc_siege).toBeGreaterThan(0);

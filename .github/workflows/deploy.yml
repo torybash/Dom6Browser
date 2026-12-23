@@ -1,4 +1,4 @@
-# Builds the site (with game data synced from upstream dom6inspector) and deploys it to GitHub Pages.
+# Builds the site and deploys it to GitHub Pages.
 name: Deploy to GitHub Pages
 
 on:
@@ -29,14 +29,11 @@ jobs:
 
       - run: npm ci
 
-      - name: Sync game data from upstream (pinned in upstream.json)
+      - name: Copy the game data into public/
         run: npm run sync
 
       - name: Lint
         run: npm run lint && npm run lint:legacy
-
-      - name: Golden parity fixtures (runs the original upstream scripts)
-        run: npm run golden
 
       - name: Test
         run: npm test

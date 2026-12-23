@@ -1,5 +1,6 @@
-// New in this app: what the game changed after the dom6inspector data was made. The list is a copy from a
-// repo with the shared game data, which checks it against the game (see README, "Corrections").
+// New in this app: what the game changed after the dom6inspector data was made, for the files that still
+// come from dom6inspector. The list is a copy from a repo with the shared game data, which checks it
+// against the game (see README, "Corrections").
 //
 // Every correction says what it replaces and is skipped when the data says something else. So when
 // dom6inspector catches up, its data wins and the correction does nothing.
@@ -84,15 +85,20 @@ export function applyCorrections(table: (file: string) => Row[], c: Corrections 
   }
 }
 
+/** Drops labels that say only "<Unknown>", which a browser takes for a tag. Such a weapon then shows "Special". */
+export function dropUnknownLabels(labels: Row[]): void {
+  labels.splice(0, labels.length, ...labels.filter((r) => r.bit_name?.trim() !== '<Unknown>'));
+}
+
 /**
- * dom6inspector's pictures are named by unit id, so a corrected row that took over an id needs another one.
+ * dom6inspector's pictures are named by the unit ids of its game version. An id that means another unit now
+ * needs another picture.
  * `units` are the rows after the legacy PreMod step, which gives each its sprite object.
  */
 export function correctSprites(units: Row[], c: Corrections = CORRECTIONS): void {
-  const corrected = new Map(c.rows.filter((r) => r.file === 'BaseU.csv').map((r) => [String(r.id), r.values.name]));
   for (const u of units) {
     const id = String(u.id);
     // dom6inspector has no picture 0, so the missing-image placeholder shows
-    if (id in c.sprites && corrected.get(id) === u.name) u.sprite.unitid = c.sprites[id] ?? 0;
+    if (id in c.sprites) u.sprite.unitid = c.sprites[id] ?? 0;
   }
 }

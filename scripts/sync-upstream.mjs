@@ -1,8 +1,9 @@
 #!/usr/bin/env node
-// Fetches the upstream dom6inspector repo at the pinned SHA and copies its
-// game data and images into public/. Usage: npm run sync [-- --force]
+// Fetches the upstream dom6inspector repo at the pinned SHA and copies its game data and images into
+// public/, then puts our own tables (data/gamedata/, read from the game) over the ones they replace.
+// Usage: npm run sync [-- --force]
 import { execFileSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -39,6 +40,10 @@ for (const dir of ['gamedata', 'images']) {
   cpSync(join(vendor, dir), dest, { recursive: true });
   console.log(`Copied ${dir}/ -> public/${dir}/`);
 }
+
+const own = join(root, 'data', 'gamedata');
+cpSync(own, join(root, 'public', 'gamedata'), { recursive: true });
+console.log(`Copied data/gamedata/ -> public/gamedata/ (${readdirSync(own).length} tables of our own)`);
 
 if (!existsSync(join(root, 'public'))) mkdirSync(join(root, 'public'));
 writeFileSync(

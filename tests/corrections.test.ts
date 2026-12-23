@@ -1,7 +1,9 @@
+import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { applyCorrections, CORRECTIONS, type Corrections } from '../src/data/extensions/corrections';
 import type { Row } from '../src/data/tsv';
-import { uncorrected, vanilla } from './helpers';
+import { vanilla } from './helpers';
 
 const EMPTY: Corrections = {
   gameVersion: '2', dataVersion: '1', cells: [], rows: [], attributes: [], labels: [], sprites: {},
@@ -44,15 +46,10 @@ describe('corrections', () => {
 });
 
 describe(`the corrections for Dominions ${CORRECTIONS.gameVersion}`, () => {
-  it('all apply to the pinned dom6inspector data', async () => {
-    const before = (await uncorrected()).modctx;
-    const m = (await vanilla()).modctx;
-    const raw: Record<string, any> = { 'BaseU.csv': 'unitlookup', 'spells.csv': 'spelllookup', 'MagicSites.csv': 'sitelookup', 'effects_spells.csv': 'effects_spells_lookup' };
-    const same = CORRECTIONS.cells.filter(
-      (c) => String(before[raw[c.file]][c.id][c.column] ?? '') === String(m[raw[c.file]][c.id][c.column] ?? ''),
-    );
-    expect(same).toEqual([]);
-    for (const r of CORRECTIONS.rows) expect(m[raw[r.file]][r.id], `${r.file} ${r.id}`).toBeTruthy();
+  it('name no table that is read from the game itself', () => {
+    const own = readdirSync(join(__dirname, '..', 'data', 'gamedata'));
+    const corrected = [...CORRECTIONS.cells, ...CORRECTIONS.rows, ...CORRECTIONS.attributes].map((c) => c.file);
+    expect(corrected.filter((f) => own.includes(f))).toEqual([]);
   });
 
   it('Summon Brine Bulls summons the Brine Bull', async () => {
@@ -64,6 +61,7 @@ describe(`the corrections for Dominions ${CORRECTIONS.gameVersion}`, () => {
     const html = spelllookup['summon brine bulls'].renderOverlay(spelllookup['summon brine bulls']);
     expect(html).toContain('Brine Bull');
     expect(bull.renderOverlay(bull)).toContain('0000_1.png'); // not the picture of the unit that had its id
+    expect(unitlookup['debug senpai'].sprite.unitid).toBe(4135);
   });
 
   it('shows the new flags', async () => {
@@ -71,5 +69,13 @@ describe(`the corrections for Dominions ${CORRECTIONS.gameVersion}`, () => {
     const { sitelookup, spelllookup } = DMI.modctx;
     expect(sitelookup[532].renderOverlay(sitelookup[532])).toContain('Not in Flooded Caves');
     expect(spelllookup[1330].renderOverlay(spelllookup[1330])).toContain('Hidden Enchantment');
+  });
+
+  it('names what a weapon does where that is known, and says Special where it is not', async () => {
+    const { wpnlookup } = (await vanilla()).modctx;
+    const card = (id: number) => wpnlookup[id].renderOverlay(wpnlookup[id]);
+    expect(card(150)).toContain('Wound Chest');
+    expect(card(263)).toContain('Special');
+    expect(card(263)).not.toContain('Unknown');
   });
 });

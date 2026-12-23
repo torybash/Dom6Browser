@@ -23,7 +23,7 @@ import { installCarries, snapshotStartItemClasses } from './extensions/carries';
 import { installIndependents, loadVanillaPoptypes } from './extensions/independents';
 import { installIndependentsPage } from './extensions/independentsPage';
 import { installEvents } from './extensions/events';
-import { applyCorrections, correctSprites } from './extensions/corrections';
+import { applyCorrections, correctSprites, dropUnknownLabels } from './extensions/corrections';
 
 export type DMI = any;
 
@@ -45,7 +45,7 @@ export interface LoadOptions {
   /** Fetches a game data file (path relative to the site root, e.g. "gamedata/BaseU.csv"). */
   fetchText: (path: string) => Promise<string>;
   mods?: ModFile[];
-  /** false loads dom6inspector's data as it is, which the golden suite compares with upstream */
+  /** false for dom6inspector's own data, which the golden suite compares with upstream */
   corrections?: boolean;
   onProgress?: (stage: string, fraction: number) => void;
 }
@@ -141,7 +141,10 @@ export async function loadData(opts: LoadOptions): Promise<DMI> {
   await tick();
   const corrected = opts.corrections ?? true;
   const tables = new Map(TABLES.map(([, file], i) => [file, parseTextToTable(texts[i])]));
-  if (corrected) applyCorrections((file) => tables.get(file)!);
+  if (corrected) {
+    applyCorrections((file) => tables.get(file)!);
+    dropUnknownLabels(tables.get('special_damage_types.csv')!);
+  }
   TABLES.forEach(([key, file, k1, k2, lookupName]) => {
     modctx[key] = tables.get(file);
     if (k1) modctx[lookupName ?? key + '_lookup'] = createLookup(modctx[key], k1, k2);

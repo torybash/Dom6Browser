@@ -3,7 +3,7 @@
 // upstream dom6inspector repo at the pinned SHA into vendor/, which the golden tests compare with.
 // Usage: npm run sync [-- --force]
 import { execFileSync } from 'node:child_process';
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -41,8 +41,4 @@ for (const dir of ['gamedata', 'images']) {
   console.log(`Copied data/${dir}/ -> public/${dir}/`);
 }
 
-writeFileSync(
-  join(root, 'public', 'gamedata', 'VERSION.json'),
-  JSON.stringify({ upstream: repo, sha, synced: new Date().toISOString() }, null, 2),
-);
 console.log('Done.');

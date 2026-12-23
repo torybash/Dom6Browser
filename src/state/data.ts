@@ -11,7 +11,6 @@ interface DataState {
   version: number;
   modMessages: ModMessage[];
   loadedModNames: string[];
-  dataVersion?: { sha: string; synced: string };
   load: (mods: ModFile[]) => Promise<void>;
 }
 
@@ -45,11 +44,6 @@ export const useData = create<DataState>((set, get) => ({
     const seq = ++loadSeq;
     set({ status: 'loading', stage: 'Starting', progress: 0, error: undefined });
     try {
-      if (!get().dataVersion) {
-        fetchText('gamedata/VERSION.json')
-          .then((t) => set({ dataVersion: JSON.parse(t) }))
-          .catch(() => {});
-      }
       const DMI = await loadData({
         fetchText,
         mods,

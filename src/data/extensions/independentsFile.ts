@@ -1,6 +1,6 @@
 // New in this app: the published data file about independents, for tools that are not written in TypeScript
 // (Dominions Battle Helper reads it). scripts/build-data.mjs writes it to public/data/independents.json.
-// Unit ids are vanilla ids; look their stats up in dom6inspector's gamedata at `source.dom6inspector`.
+// Unit ids are vanilla ids of `source.gameVersion`; their stats and pictures are in gamedata.zip beside this file.
 import type { Era, IndependentsApi } from './independents';
 import seenJson from '../garrisons/seen.json';
 
@@ -14,10 +14,10 @@ interface SeenIn {
 
 export interface IndependentsFile {
   /** goes up when a change would break a reader; new fields do not change it */
-  format: 1;
+  format: 2;
   source: {
-    /** the dom6inspector commit the unit ids belong to */
-    dom6inspector: string;
+    /** the version of Dominions that the unit ids belong to, and gamedata.zip too */
+    gameVersion: string;
   };
   /** what each independent type lets the owner of a province recruit there */
   types: {
@@ -37,10 +37,10 @@ export interface IndependentsFile {
   };
 }
 
-export function independentsFile(api: IndependentsApi, dom6inspector: string): IndependentsFile {
+export function independentsFile(api: IndependentsApi, gameVersion: string): IndependentsFile {
   return {
-    format: 1,
-    source: { dom6inspector },
+    format: 2,
+    source: { gameVersion },
     types: api.all.map((p) => ({
       id: p.id,
       name: p.label,

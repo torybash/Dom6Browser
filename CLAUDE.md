@@ -22,7 +22,7 @@ screenshots from Dom6Knowledge into it. Only data meant to be published belongs 
 - `src/data/` must not import from `src/ui/` or `src/state/`, so it keeps running outside the browser.
 - `data/gamedata/`, `data/images/`, `src/data/poptypes/`, `src/data/garrisons/`, `src/data/corrections/` and `tests/fixtures/ingame-values.json` are copies. Change them in
   Dom6Knowledge and publish from there, never here.
-- Dominions Battle Helper downloads `data/independents.json` from the live site. Raise its `format` when a change
-  would break a reader.
+- Dominions Battle Helper downloads `data/independents.json` and `data/gamedata.zip` from the live site. Raise the
+  `format` of `independents.json` when a change to either would break a reader.
 - Before finishing, run what the deploy runs: `npm run lint`, `npm run lint:legacy`, `npm test`,
   `npm run build`.

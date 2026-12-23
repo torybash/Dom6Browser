@@ -2,13 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { independentsFile } from '../src/data/extensions/independentsFile';
 import { vanilla } from './helpers';
 
-const file = async () => independentsFile((await vanilla()).Independents, 'abc123');
+const file = async () => independentsFile((await vanilla()).Independents, '6.40');
 
 describe('independents.json, the published data file', () => {
   it('has every vanilla type with its local recruits', async () => {
     const f = await file();
-    expect(f.format).toBe(1);
-    expect(f.source.dom6inspector).toBe('abc123');
+    expect(f.format).toBe(2);
+    expect(f.source.gameVersion).toBe('6.40');
     expect(f.types).toHaveLength(82);
     expect(f.types[0]).toEqual({
       id: 25, name: 'Barbarians', eras: expect.any(Array), troops: [139, 140], commanders: [141],

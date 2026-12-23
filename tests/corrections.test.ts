@@ -70,11 +70,11 @@ describe(`the corrections for Dominions ${CORRECTIONS.gameVersion}`, () => {
     expect(spelllookup[1330].renderOverlay(spelllookup[1330])).toContain('Hidden Enchantment');
   });
 
-  it('names what a weapon does where that is known, and says Special where it is not', async () => {
+  it('names what a weapon does', async () => {
     const { wpnlookup } = (await vanilla()).modctx;
     const card = (id: number) => wpnlookup[id].renderOverlay(wpnlookup[id]);
     expect(card(150)).toContain('Wound Chest');
-    expect(card(263)).toContain('Special');
+    expect(card(263)).toContain('Catch in Net');
     expect(card(263)).not.toContain('Unknown');
   });
 });

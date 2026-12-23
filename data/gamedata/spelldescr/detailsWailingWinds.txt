@@ -1,0 +1,1 @@
+Continuously target all enemies with Fear (morale check negates) (max -5 morale loss)

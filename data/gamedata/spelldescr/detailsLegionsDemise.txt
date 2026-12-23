@@ -1,0 +1,1 @@
+All enemies take about 2 points of false damage per round (MR negates).

@@ -1,8 +1,7 @@
 // New in this app: an event model for the Events page.
-// - events.csv writes commands the dumper had no name for as raw little-endian opcodes ("9600" = 0x96).
-//   They were identified from the command table in Dominions6.exe; requirement and effect opcodes are
-//   separate namespaces. Legacy MEvent keeps them as `req_9600` / `A300` (and the golden suite expects
-//   that), so the names are applied here and in the event card only.
+// - events.csv has the game's own command names. A command whose meaning is not sure is a raw little-endian
+//   opcode there ("6300" = 0x63); requirement and effect opcodes are separate namespaces. The names below are
+//   what those opcodes seem to be. They are applied here and in the event card, which marks them as a guess.
 // - Event chains: events set a province "code" and follow-ups require it. Chains are grouped into
 //   storylines. A few negative codes are shared by dozens of events as world-state markers (demon cult,
 //   War in Hell, …); they would glue unrelated storylines into one blob, so they become "world flags".
@@ -10,111 +9,26 @@
 //   manual's yes/no). Placing the book flag (`flagland 1`) also needs Minor. Follow-ups inherit the
 //   level of everything that can lead to them.
 
-export type Confidence = 'high' | 'medium' | 'low';
+export type Confidence = 'medium' | 'low';
 
-/** Requirement opcode token -> command name without `req_`. */
+/** Requirement opcode token -> likely command name without `req_`. */
 export const EVENT_REQ_OPS: Record<string, [string, Confidence]> = {
-  '9600': ['rare', 'high'],
-  '4700': ['indepok', 'high'],
-  E500: ['targaff', 'high'],
-  '1200': ['nation', 'high'],
-  '9C00': ['voidok', 'high'],
-  '6500': ['month', 'high'],
-  '8100': ['maxturn', 'high'],
-  E300: ['targhumanoid', 'high'],
-  E400: ['targmale', 'high'],
-  EB00: ['targdemon', 'high'],
-  E000: ['targpath3', 'high'],
-  '7F00': ['ench', 'high'],
-  '5F00': ['enchtarget', 'high'],
-  E800: ['targmanygems', 'high'],
-  '0601': ['targseductions', 'high'],
-  '6100': ['mnr', 'high'],
-  '6200': ['2monsters', 'high'],
-  '8000': ['noench', 'high'],
-  '7700': ['godismnr', 'high'],
-  '5C00': ['notcode', 'high'],
-  '6800': ['notanycode', 'high'],
-  '9900': ['turnrare', 'high'],
-  EF00: ['targimmobile', 'high'],
-  EA00: ['targundead', 'high'],
-  F600: ['targmaxmorale', 'high'],
-  E900: ['targsight', 'high'],
-  '4B00': ['nopathwater', 'high'],
-  '3F00': ['unclaimedthrone', 'high'],
-  '5200': ['nopathholy', 'high'],
-  '5A00': ['enchdom', 'high'],
-  '6600': ['5monsters', 'high'],
-  '6900': ['deadmnr', 'high'],
-  BB00: ['monsterbs', 'high'],
-  BA00: ['mnrbs', 'high'],
-  B000: ['minglobals', 'high'],
-  AD00: ['caveforest', 'high'],
-  AF00: ['drip', 'high'],
-  '6300': ['cataclysmturn', 'medium'],
   '6000': ['unclaimedthronesite', 'medium'],
+  '6300': ['cataclysmturn', 'medium'],
+  '7600': ['playerturn', 'low'],
   '9D00': ['void', 'medium'],
   E700: ['targsneaking', 'medium'],
   F400: ['targfreeitemslot', 'medium'],
-  '7600': ['playerturn', 'low'],
 };
 
-/** Effect opcode token -> command name. */
+/** Effect opcode token -> likely command name. */
 export const EVENT_EFF_OPS: Record<string, [string, Confidence]> = {
-  A300: ['4d6units', 'high'],
-  '6B00': ['flagland', 'high'],
-  AB00: ['12d6units', 'high'],
-  '9C00': ['1d3units', 'high'],
-  A600: ['7d6units', 'high'],
-  '9B00': ['1unit', 'high'],
-  '4200': ['hiddensite', 'high'],
-  '8A00': ['extramsg', 'high'],
-  '6E00': ['delay', 'high'],
-  '6F00': ['delay25', 'high'],
-  '7000': ['delay50', 'high'],
-  A100: ['2d6units', 'high'],
-  A700: ['8d6units', 'high'],
-  A400: ['5d6units', 'high'],
-  A900: ['10d6units', 'high'],
-  '9E00': ['3d3units', 'high'],
-  '9F00': ['4d3units', 'high'],
-  C300: ['addgeo', 'high'],
-  '7900': ['removesite', 'high'],
-  '5E00': ['code2', 'high'],
-  D100: ['addseductions', 'high'],
-  '8200': ['poison', 'high'],
-  '0600': ['assfollower1d3', 'high'],
-  '0400': ['assfollower2', 'high'],
-  e3: ['assfollower1', 'high'],
-  '7500': ['gainmark', 'high'],
-  '8100': ['claimthrone', 'high'],
-  '0700': ['killpop', 'high'],
-  '2A00': ['gold', 'high'],
-  CA00: ['maybeaddsite', 'high'],
-  D700: ['maybehiddensite', 'high'],
-  '8300': ['xp', 'high'],
-  '8000': ['cleartarg', 'high'],
-  '7300': ['purgecalendar', 'high'],
-  '7400': ['purgedelayed', 'high'],
-  '7700': ['tempunits', 'high'],
-  '8400': ['kill2d6mon', 'high'],
-  '8500': ['arena', 'high'],
-  '8600': ['arena2', 'high'],
-  '8700': ['resolvearena1', 'high'],
-  '8800': ['resolvearena2', 'high'],
-  '8900': ['delayskip', 'high'],
-  '8D00': ['codedelay', 'high'],
-  '8F00': ['resetcodedelay', 'high'],
-  '9000': ['resetcodedelay2', 'high'],
-  '9300': ['setpoptype', 'high'],
-  D500: ['dispglobals', 'high'],
-  '2700': ['assassinationbattle', 'medium'],
-  B300: ['20d6units', 'medium'],
-  '3100': ['gemloss1d6', 'medium'],
   '1400': ['allvis', 'medium'],
-  C200: ['sinkprovince', 'medium'],
-  '9100': ['worldstorm', 'medium'],
+  '2700': ['assassinationbattle', 'medium'],
+  '3100': ['gemloss1d6', 'medium'],
   '8C00': ['eventnation', 'low'],
+  '9100': ['worldstorm', 'medium'],
+  C200: ['sinkprovince', 'medium'],
 };
 
 /** Fields legacy MEvent puts on an event that are not commands. */

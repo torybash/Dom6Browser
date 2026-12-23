@@ -372,6 +372,8 @@ function checkReq(key: string, values: string[], o: any, ev: EventInfo, s: Provi
         outcome: noCmd ? 'failed' : s.order === undefined ? MAYBE : s.order === 6 ? 'met' : 'failed',
         label: `a priest preaching (${n}% per priest level)`,
       };
+    case 'targgod':
+      return { outcome: noCmd ? 'failed' : MAYBE, label: n ? 'commander is the god' : 'commander is not the god' };
     case 'targforeignok':
       return { outcome: 'met', label: 'target may be foreign' };
   }
@@ -382,7 +384,7 @@ function checkReq(key: string, values: string[], o: any, ev: EventInfo, s: Provi
     const k = parseInt(tp[2], 10);
     const group = PATH_GROUPS[n];
     const pathLabel = n >= 0 && n <= 9 ? PATH_WORDS[n] : group?.[1];
-    if (!pathLabel || (key === 'targpath4' && n === 0))
+    if (!pathLabel)
       return { outcome: noCmd && !tp[1] ? 'failed' : MAYBE, label: `${key} ${v} (meaning unclear)` };
     const letters = group ? group[0].split('') : [PATH_LETTERS[n]];
     const best = Math.max(...letters.map((l) => s.paths?.[l] ?? 0));

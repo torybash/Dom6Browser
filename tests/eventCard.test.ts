@@ -56,11 +56,11 @@ describe('event card', () => {
     expect(html).not.toContain('req_story');
   });
 
-  it('req_9600 is shown as a chance', async () => {
+  it('req_rare is shown as a chance', async () => {
     const { o, html } = await card(416);
-    expect(o.req_9600).toBe('50');
+    expect(o.req_rare).toBe('50');
     expect(text(html)).toContain('chance: 50% chance');
-    expect(html).not.toContain('req_9600');
+    expect(html).not.toContain('9600');
     expect(text(mapOf(html))).toContain('50% chance');
   });
 
@@ -70,6 +70,13 @@ describe('event card', () => {
     expect(text((await card(274)).html)).toContain('unknown command 0x72: 9');
     const { html } = await card(3176);
     expect(html).toMatch(/<tr class="req_cataclysmturn [^"]*evc-guess" title="Opcode 0x63 identified as cataclysmturn with medium confidence"> <th>≈ turn relative to cataclysm/);
+  });
+
+  it('names every affliction, unit count and arena command', async () => {
+    expect(text((await card(2875)).html)).toContain('must have tainted presence and Limp');
+    expect(text((await card(1689)).html)).toContain('gain affliction: tainted presence');
+    expect(text((await card(5)).html)).toContain('x 24d6');
+    expect(text((await card(3200)).html)).toContain('start arena death match');
   });
 
   it('caps long successor lists', async () => {

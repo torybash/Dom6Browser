@@ -5,12 +5,24 @@ import { vanilla, withMods } from './helpers';
 const ev = async (id: number) => (await vanilla()).modctx.eventlookup[id].ev;
 
 describe('event model', () => {
-  it('names opcode tokens', async () => {
+  it('reads the chance and gives uncertain opcodes their likely name', async () => {
     const DMI = await vanilla();
-    const withRare = DMI.modctx.eventdata.find((o: any) => o.req_9600 !== undefined);
-    expect(withRare.ev.reqs.rare).toEqual([String(withRare.req_9600)]);
-    expect(withRare.ev.chance).toBe(parseInt(withRare.req_9600, 10));
-    expect(withRare.ev.reqs['9600']).toBeUndefined();
+    const withRare = DMI.modctx.eventdata.find((o: any) => o.req_rare !== undefined);
+    expect(withRare.ev.chance).toBe(parseInt(withRare.req_rare, 10));
+    const guessed = DMI.modctx.eventdata.find((o: any) => o.req_6300 !== undefined);
+    expect(guessed.ev.reqs.cataclysmturn).toEqual([guessed.req_6300]);
+    expect(guessed.ev.reqs['6300']).toBeUndefined();
+  });
+
+  it('has the values and names of the game', async () => {
+    // four different units, not the first one four times
+    expect(new Set((await ev(1440)).reqs.nomnr)).toEqual(new Set(['3046', '3047', '3048', '3049']));
+    expect((await ev(5)).effs['24d6units']).toEqual(['30']);
+    expect((await ev(3227)).reqs.mnr).toBeUndefined();
+    // a text with line breaks keeps its end and its effects
+    const letter = (await vanilla()).modctx.eventlookup[3229];
+    expect(letter.description).toContain('Remember your end');
+    expect(letter.effects).toContain('com 3287');
   });
 
   it('builds readable titles', () => {

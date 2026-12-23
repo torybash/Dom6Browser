@@ -16,7 +16,7 @@ export function normalizeHtml(h) {
     .replace(UPSTREAM_DASHED_REF, (_, r) => `<a ref="${r.replace('-', ' ')}">`)
     .replace(PORT_REF, (_, r) => `<a ref="${r.replace(/&quot;/g, '"')}">`)
     // random description container classes
-    .replace(/\b[cd]0\d+/g, 'cUID')
+    .replace(/\b[cd](?:0\d+|\d{8,}e-\d+)/g, 'cUID') // the second form is a random number below 0.000001
     // "show" buttons: inline jQuery onclick vs data-action
     .replace(/ onclick="\$\(this\)[^"]*"/g, '')
     .replace(/ data-action="reveal"( data-keep="1")?/g, '')

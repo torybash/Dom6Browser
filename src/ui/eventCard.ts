@@ -60,8 +60,6 @@ const MAX_HOP2 = 3;
 
 const arr = (v: any): string[] => (v === undefined || v === null ? [] : Array.isArray(v) ? v.map(String) : [String(v)]);
 const ints = (v: any) => [...new Set(arr(v).map((x) => parseInt(x, 10)).filter((n) => !isNaN(n)))];
-/** Legacy formatters that call `v.map` (only reached when the opcode is renamed). */
-const ARRAY_KEYS = new Set(['req_godismnr', 'req_pretismnr']);
 /** Display title (events.ts keeps a leading quote from quoted descriptions). */
 const titleOf = (ev: EventInfo) => ev.title.replace(/^["“']+/, '');
 
@@ -123,17 +121,15 @@ function legacyView(o: any, ev: EventInfo, mapped: boolean) {
       if (HEX.test(raw)) {
         const op = EVENT_REQ_OPS[raw];
         if (!op) continue; // rendered as "unknown requirement"
-        if (OWN_REQS.includes(op[0])) continue;
-        if (op[1] !== 'high') guesses.push(['req_' + op[0], op[1], opcodeLabel(raw)]);
-        put('req_' + op[0], ARRAY_KEYS.has('req_' + op[0]) ? arr(v) : v);
+        guesses.push(['req_' + op[0], op[1], opcodeLabel(raw)]);
+        put('req_' + op[0], v);
         continue;
       }
       if (OWN_REQS.includes(raw)) continue;
-    } else if (HEX.test(k) || k === 'e3') {
+    } else if (HEX.test(k)) {
       const op = EVENT_EFF_OPS[k];
       if (!op) continue;
-      if (OWN_EFFS.includes(op[0])) continue;
-      if (op[1] !== 'high') guesses.push([op[0], op[1], k === 'e3' ? 'e3' : opcodeLabel(k)]);
+      guesses.push([op[0], op[1], opcodeLabel(k)]);
       put(op[0], v);
       continue;
     } else if (OWN_EFFS.includes(k) || k === 'rarity') continue;

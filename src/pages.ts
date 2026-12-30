@@ -4,6 +4,7 @@ import type { LucideIcon } from 'lucide-react';
 import { Crown, Flag, Gem, MapPin, ScrollText, Shield, Sparkles, Swords, Tent, Users, Coins } from 'lucide-react';
 import { nationFlagUrl } from './data/nationFlags';
 import { ERA_FILTER_OPTIONS, TERRAIN_FILTER_OPTIONS } from './data/extensions/independentsPage';
+import { buffOptions } from './data/extensions/spellBuffs';
 import { KIND_OPTIONS, REWARD_OPTIONS, ROLE_OPTIONS, TRIGGER_OPTIONS, storylineOptions, type ChipOption } from './data/extensions/eventsGrid';
 
 export type PageId = 'unit' | 'spell' | 'item' | 'site' | 'merc' | 'event' | 'nation' | 'wpn' | 'armor' | 'independents';
@@ -167,6 +168,7 @@ export const PAGES: PageDef[] = [
           { value: 'none', label: 'No summons' },
         ],
       },
+      { type: 'dataSelect', key: 'buff', label: 'Buff', options: buffOptions, hint: 'spells that give this buff, also through an attached effect' },
       { type: 'scope', nationalKey: 'national', genericKey: 'generic' },
       { type: 'paths', key: 'mpaths', paths: ALL_PATHS, icon: 'Path', label: 'Paths', inclusiveKey: 'inclusive' },
       { type: 'pathLevels', key: 'mlevels', paths: ALL_PATHS, label: 'Caster', boostKey: 'mboost' },

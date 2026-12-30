@@ -3,6 +3,7 @@
 // Mechanical port: logic kept as close to upstream as possible; jQuery/DOM/SlickGrid removed.
 import { $ } from './jq';
 import { isCasterSet, shortfall } from '../extensions/casterLevels';
+import { spellBuffs } from '../extensions/spellBuffs';
 import { bitfields } from './bits';
 
 export function install(DMI: any) {
@@ -657,7 +658,7 @@ MSpell.grid = {
 		return 0;
 	},
 
-	//f: { str, nation, type, schools, inclusive, generic, national, effect, effect_mask, special_mask, aquatic, mpaths, mlevels, properties }
+	//f: { str, nation, type, schools, inclusive, generic, national, buff, effect, effect_mask, special_mask, aquatic, mpaths, mlevels, properties }
 	getSearchArgs: function(f) {
 		var args = {properties: DMI.buildPropertyArgs(f.properties),
 			customjs: f.customjs,
@@ -676,6 +677,7 @@ MSpell.grid = {
 
 			aquatic: f.aquatic || '',
 			summons: f.summons || '',
+			buff: f.buff || '',
 
 			//caster levels (unlisted paths count as 0), plus how many missing levels boosters may cover
 			mlevels: isCasterSet(f.mlevels) ? f.mlevels : undefined,
@@ -778,6 +780,10 @@ MSpell.grid = {
 			if (args.summons == 'unit' && !sm.some(function(x){ return x.role == 'unit'; })) return false;
 			if (args.summons == 'temp' && !sm.some(function(x){ return x.role == 'temp'; })) return false;
 		}
+
+		//buff (also of attached effects)
+		if (args.buff && !spellBuffs(o, MSpell.getEffect).has(args.buff))
+			return false;
 
 		//search string
 		if (args.str && o.searchable.indexOf(args.str) == -1)

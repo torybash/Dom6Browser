@@ -25,6 +25,10 @@ export function activeChips(page: PageDef, f: Filters, DMI: DMI, o: { advanced: 
       const text = (d.buttons ? opt?.title : undefined) ?? opt?.label ?? f[d.key];
       chips.push({ id: d.key, label: `${d.label}: ${text}`, clear: { [d.key]: '' } });
     }
+    if (d.type === 'dataSelect' && f[d.key]) {
+      const opt = d.options(DMI).find((x) => x.value === f[d.key]);
+      chips.push({ id: d.key, label: `${d.label}: ${opt?.label ?? f[d.key]}`, clear: { [d.key]: '' } });
+    }
     if (d.type === 'scope') {
       if (f[d.nationalKey]) chips.push({ id: 'national', label: 'National only', clear: { [d.nationalKey]: false } });
       if (f[d.genericKey]) chips.push({ id: 'generic', label: 'Generic only', clear: { [d.genericKey]: false } });
